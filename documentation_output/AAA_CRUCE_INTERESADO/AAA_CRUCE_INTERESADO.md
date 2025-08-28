@@ -1,0 +1,48 @@
+# AAA_CRUCE_INTERESADO
+
+## Resumen del documento:
+
+- **Tabla principal:** SPE.AAA_CRUCE_INTERESADO
+- **Operaciones:** CREATE TABLE
+- **Columnas:** 1
+- **Triggers:** 0
+- **Indexaciones:** 0
+- **Inserciones:** 0
+- **Tablas relacionadas:** 0
+
+## Columnas tabla principal:
+
+- IDENTIFICACION NUMBER(20,0)
+
+## Dominios:
+
+- USERS
+
+## Accesos:
+
+- GRANT SELECT ON "SPE"."AAA_CRUCE_INTERESADO" TO "JMCHAPARRO
+- GRANT DELETE ON "SPE"."AAA_CRUCE_INTERESADO" TO "OADUARTE
+- GRANT SELECT ON "SPE"."AAA_CRUCE_INTERESADO" TO "DB_APE_DES
+- GRANT SELECT ON "SPE"."AAA_CRUCE_INTERESADO" TO "CONSULTA_APE
+- GRANT SELECT ON "SPE"."AAA_CRUCE_INTERESADO" TO "CEMATEUS
+- GRANT SELECT ON "SPE"."AAA_CRUCE_INTERESADO" TO "OADUARTE
+- GRANT DELETE ON "SPE"."AAA_CRUCE_INTERESADO" TO "JASPER_APE
+- GRANT INSERT ON "SPE"."AAA_CRUCE_INTERESADO" TO "OADUARTE
+- GRANT SELECT ON "SPE"."AAA_CRUCE_INTERESADO" TO "JASPER_APE
+- GRANT INSERT ON "SPE"."AAA_CRUCE_INTERESADO" TO "JASPER_APE
+
+## Triggers:
+
+- No aplica
+
+## Indices:
+
+- No aplica
+
+## Tablas relacionadas:
+
+- No aplica
+
+## Consultas de poblamiento de datos:
+
+- No aplica

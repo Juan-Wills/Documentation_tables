@@ -1,0 +1,54 @@
+# TEMP_DEFENSA
+
+## Resumen del documento:
+
+- **Tabla principal:** SPE.TEMP_DEFENSA
+- **Operaciones:** CREATE TABLE
+- **Columnas:** 1
+- **Triggers:** 0
+- **Indexaciones:** 0
+- **Inserciones:** 0
+- **Tablas relacionadas:** 0
+
+## Columnas tabla principal:
+
+- cedula NUMBER(*,0)
+
+## Dominios:
+
+- USERS
+
+## Accesos:
+
+- GRANT ALTER ON "SPE"."TEMP_DEFENSA" TO "JASPER_APE
+- GRANT QUERY REWRITE ON "SPE"."TEMP_DEFENSA" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_DEFENSA" TO "DERINCON
+- GRANT FLASHBACK ON "SPE"."TEMP_DEFENSA" TO "JASPER_APE
+- GRANT UPDATE ON "SPE"."TEMP_DEFENSA" TO "JASPER_APE
+- GRANT INDEX ON "SPE"."TEMP_DEFENSA" TO "JASPER_APE
+- GRANT DELETE ON "SPE"."TEMP_DEFENSA" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_DEFENSA" TO "CEMATEUS
+- GRANT SELECT ON "SPE"."TEMP_DEFENSA" TO "JMCHAPARRO
+- GRANT DEBUG ON "SPE"."TEMP_DEFENSA" TO "JASPER_APE
+- GRANT REFERENCES ON "SPE"."TEMP_DEFENSA" TO "JASPER_APE
+- GRANT INSERT ON "SPE"."TEMP_DEFENSA" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_DEFENSA" TO "DB_APE_DES
+- GRANT SELECT ON "SPE"."TEMP_DEFENSA" TO "CONSULTA_APE
+- GRANT ON COMMIT REFRESH ON "SPE"."TEMP_DEFENSA" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_DEFENSA" TO "JASPER_APE
+
+## Triggers:
+
+- No aplica
+
+## Indices:
+
+- No aplica
+
+## Tablas relacionadas:
+
+- No aplica
+
+## Consultas de poblamiento de datos:
+
+- No aplica

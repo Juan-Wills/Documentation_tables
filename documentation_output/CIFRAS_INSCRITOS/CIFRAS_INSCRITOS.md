@@ -1,0 +1,55 @@
+# CIFRAS_INSCRITOS
+
+## Resumen del documento:
+
+- **Tabla principal:** SPE.CIFRAS_INSCRITOS
+- **Operaciones:** CREATE TABLE
+- **Columnas:** 10
+- **Triggers:** 0
+- **Indexaciones:** 0
+- **Inserciones:** 0
+- **Tablas relacionadas:** 0
+
+## Columnas tabla principal:
+
+- ANIO NUMBER(4,0) NOT NULL ENABLE
+- MES NUMBER(2,0) NOT NULL ENABLE
+- OFT_ID NUMBER(14,0)
+- IDENTIFICACION NUMBER(20,0)
+- PAI_ID NUMBER(4,0)
+- USUARIO VARCHAR2(100)
+- GENERO VARCHAR2(10)
+- DEPARTAMENTO VARCHAR2(80)
+- MUNICIPIO VARCHAR2(80)
+- FECHA_INSCRIPCION DATE
+
+## Dominios:
+
+- USERS
+
+## Accesos:
+
+- GRANT SELECT ON "SPE"."CIFRAS_INSCRITOS" TO "OADUARTE
+- GRANT SELECT ON "SPE"."CIFRAS_INSCRITOS" TO "JAGARNICA
+- GRANT SELECT ON "SPE"."CIFRAS_INSCRITOS" TO "DB_APE_DES
+- GRANT SELECT ON "SPE"."CIFRAS_INSCRITOS" TO "JMCHAPARRO
+- GRANT SELECT ON "SPE"."CIFRAS_INSCRITOS" TO "JMTORRES
+- GRANT SELECT ON "SPE"."CIFRAS_INSCRITOS" TO "JHIGUERA
+- GRANT SELECT ON "SPE"."CIFRAS_INSCRITOS" TO "CEMATEUS
+- GRANT SELECT ON "SPE"."CIFRAS_INSCRITOS" TO "CONSULTA_APE
+
+## Triggers:
+
+- No aplica
+
+## Indices:
+
+- No aplica
+
+## Tablas relacionadas:
+
+- No aplica
+
+## Consultas de poblamiento de datos:
+
+- No aplica

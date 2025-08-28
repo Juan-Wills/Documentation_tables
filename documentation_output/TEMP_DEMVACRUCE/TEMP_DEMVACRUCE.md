@@ -1,0 +1,52 @@
+# TEMP_DEMVACRUCE
+
+## Resumen del documento:
+
+- **Tabla principal:** SPE.TEMP_DEMVACRUCE
+- **Operaciones:** CREATE TABLE
+- **Columnas:** 3
+- **Triggers:** 0
+- **Indexaciones:** 0
+- **Inserciones:** 0
+- **Tablas relacionadas:** 0
+
+## Columnas tabla principal:
+
+- VAC_CODIGO VARCHAR2(3) NOT NULL ENABLE
+- DEM_ID NUMBER(10,0) NOT NULL ENABLE
+- DVC_ID NUMBER
+
+## Dominios:
+
+- INDEX_TEXT
+
+## Accesos:
+
+- GRANT SELECT ON "SPE"."TEMP_DEMVACRUCE" TO "DB_APE_DES
+- GRANT SELECT ON "SPE"."TEMP_DEMVACRUCE" TO "JBLANCO
+- GRANT SELECT ON "SPE"."TEMP_DEMVACRUCE" TO "JMENDOZA
+- GRANT SELECT ON "SPE"."TEMP_DEMVACRUCE" TO "SPEUSERDG
+- GRANT SELECT ON "SPE"."TEMP_DEMVACRUCE" TO "OTOVIO
+- GRANT SELECT ON "SPE"."TEMP_DEMVACRUCE" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_DEMVACRUCE" TO "LCLAVIJO
+- GRANT SELECT ON "SPE"."TEMP_DEMVACRUCE" TO "JMCHAPARRO
+- GRANT SELECT ON "SPE"."TEMP_DEMVACRUCE" TO "CONSULTA_APE
+- GRANT SELECT ON "SPE"."TEMP_DEMVACRUCE" TO "OADUARTE
+- GRANT SELECT ON "SPE"."TEMP_DEMVACRUCE" TO "SPEUSERIN
+- GRANT SELECT ON "SPE"."TEMP_DEMVACRUCE" TO "CEMATEUS
+
+## Triggers:
+
+- No aplica
+
+## Indices:
+
+- No aplica
+
+## Tablas relacionadas:
+
+- No aplica
+
+## Consultas de poblamiento de datos:
+
+- No aplica

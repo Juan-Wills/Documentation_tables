@@ -1,0 +1,54 @@
+# TEMP_DEMVAC
+
+## Resumen del documento:
+
+- **Tabla principal:** SPE.TEMP_DEMVAC
+- **Operaciones:** CREATE TABLE
+- **Columnas:** 2
+- **Triggers:** 0
+- **Indexaciones:** 0
+- **Inserciones:** 0
+- **Tablas relacionadas:** 0
+
+## Columnas tabla principal:
+
+- ID NUMBER
+- DEM_ID NUMBER(*,0)
+
+## Dominios:
+
+- USERS
+
+## Accesos:
+
+- GRANT ALTER ON "SPE"."TEMP_DEMVAC" TO "JASPER_APE
+- GRANT DEBUG ON "SPE"."TEMP_DEMVAC" TO "JASPER_APE
+- GRANT UPDATE ON "SPE"."TEMP_DEMVAC" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_DEMVAC" TO "JMCHAPARRO
+- GRANT INDEX ON "SPE"."TEMP_DEMVAC" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_DEMVAC" TO "CEMATEUS
+- GRANT QUERY REWRITE ON "SPE"."TEMP_DEMVAC" TO "JASPER_APE
+- GRANT FLASHBACK ON "SPE"."TEMP_DEMVAC" TO "JASPER_APE
+- GRANT REFERENCES ON "SPE"."TEMP_DEMVAC" TO "JASPER_APE
+- GRANT INSERT ON "SPE"."TEMP_DEMVAC" TO "JASPER_APE
+- GRANT DELETE ON "SPE"."TEMP_DEMVAC" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_DEMVAC" TO "CONSULTA_APE
+- GRANT SELECT ON "SPE"."TEMP_DEMVAC" TO "DB_APE_DES
+- GRANT ON COMMIT REFRESH ON "SPE"."TEMP_DEMVAC" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_DEMVAC" TO "JASPER_APE
+
+## Triggers:
+
+- No aplica
+
+## Indices:
+
+- No aplica
+
+## Tablas relacionadas:
+
+- No aplica
+
+## Consultas de poblamiento de datos:
+
+- No aplica

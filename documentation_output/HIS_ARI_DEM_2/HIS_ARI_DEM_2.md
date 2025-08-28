@@ -1,0 +1,57 @@
+# HIS_ARI_DEM_2
+
+## Resumen del documento:
+
+- **Tabla principal:** SPE.HIS_ARI_DEM_2
+- **Operaciones:** CREATE TABLE
+- **Columnas:** 5
+- **Triggers:** 0
+- **Indexaciones:** 0
+- **Inserciones:** 0
+- **Tablas relacionadas:** 0
+
+## Columnas tabla principal:
+
+- HD_ARI_ID NUMBER NOT NULL ENABLE
+- DEM_ID NUMBER
+- HD_ARI_FCH_REG DATE
+- NEW_ARI_ID NUMBER
+- OLD_ARI_ID NUMBER
+
+## Dominios:
+
+- USERS
+
+## Accesos:
+
+- GRANT SELECT ON "SPE"."HIS_ARI_DEM_2" TO "JMCHAPARRO
+- GRANT DEBUG ON "SPE"."HIS_ARI_DEM_2" TO "JASPER_APE
+- GRANT INSERT ON "SPE"."HIS_ARI_DEM_2" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."HIS_ARI_DEM_2" TO "DB_APE_DES
+- GRANT SELECT ON "SPE"."HIS_ARI_DEM_2" TO "CEMATEUS
+- GRANT ON COMMIT REFRESH ON "SPE"."HIS_ARI_DEM_2" TO "JASPER_APE
+- GRANT INDEX ON "SPE"."HIS_ARI_DEM_2" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."HIS_ARI_DEM_2" TO "JASPER_APE
+- GRANT QUERY REWRITE ON "SPE"."HIS_ARI_DEM_2" TO "JASPER_APE
+- GRANT REFERENCES ON "SPE"."HIS_ARI_DEM_2" TO "JASPER_APE
+- GRANT UPDATE ON "SPE"."HIS_ARI_DEM_2" TO "JASPER_APE
+- GRANT ALTER ON "SPE"."HIS_ARI_DEM_2" TO "JASPER_APE
+- GRANT DELETE ON "SPE"."HIS_ARI_DEM_2" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."HIS_ARI_DEM_2" TO "CONSULTA_APE
+- GRANT FLASHBACK ON "SPE"."HIS_ARI_DEM_2" TO "JASPER_APE
+
+## Triggers:
+
+- No aplica
+
+## Indices:
+
+- No aplica
+
+## Tablas relacionadas:
+
+- No aplica
+
+## Consultas de poblamiento de datos:
+
+- No aplica

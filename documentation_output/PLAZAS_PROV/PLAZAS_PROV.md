@@ -1,0 +1,53 @@
+# PLAZAS_PROV
+
+## Resumen del documento:
+
+- **Tabla principal:** SPE.PLAZAS_PROV
+- **Operaciones:** CREATE TABLE
+- **Columnas:** 2
+- **Triggers:** 0
+- **Indexaciones:** 0
+- **Inserciones:** 0
+- **Tablas relacionadas:** 0
+
+## Columnas tabla principal:
+
+- ID NUMBER(38,0)
+- DEM_ID NUMBER(38,0)
+
+## Dominios:
+
+- USERS
+
+## Accesos:
+
+- GRANT UPDATE ON "SPE"."PLAZAS_PROV" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."PLAZAS_PROV" TO "CEMATEUS
+- GRANT SELECT ON "SPE"."PLAZAS_PROV" TO "JASPER_APE
+- GRANT INDEX ON "SPE"."PLAZAS_PROV" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."PLAZAS_PROV" TO "DB_APE_DES
+- GRANT INSERT ON "SPE"."PLAZAS_PROV" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."PLAZAS_PROV" TO "JMCHAPARRO
+- GRANT REFERENCES ON "SPE"."PLAZAS_PROV" TO "JASPER_APE
+- GRANT DELETE ON "SPE"."PLAZAS_PROV" TO "JASPER_APE
+- GRANT DEBUG ON "SPE"."PLAZAS_PROV" TO "JASPER_APE
+- GRANT QUERY REWRITE ON "SPE"."PLAZAS_PROV" TO "JASPER_APE
+- GRANT ON COMMIT REFRESH ON "SPE"."PLAZAS_PROV" TO "JASPER_APE
+- GRANT FLASHBACK ON "SPE"."PLAZAS_PROV" TO "JASPER_APE
+- GRANT ALTER ON "SPE"."PLAZAS_PROV" TO "JASPER_APE
+
+## Triggers:
+
+- No aplica
+
+## Indices:
+
+- No aplica
+
+## Tablas relacionadas:
+
+- No aplica
+
+## Consultas de poblamiento de datos:
+
+- No aplica

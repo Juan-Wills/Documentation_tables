@@ -1,0 +1,54 @@
+# TEMP_VALLE_N
+
+## Resumen del documento:
+
+- **Tabla principal:** SPE.TEMP_VALLE_N
+- **Operaciones:** CREATE TABLE
+- **Columnas:** 1
+- **Triggers:** 0
+- **Indexaciones:** 0
+- **Inserciones:** 0
+- **Tablas relacionadas:** 0
+
+## Columnas tabla principal:
+
+- NUMERO_DOCUMENTO NUMBER(*,0)
+
+## Dominios:
+
+- USERS
+
+## Accesos:
+
+- GRANT SELECT ON "SPE"."TEMP_VALLE_N" TO "CONSULTA_APE
+- GRANT DELETE ON "SPE"."TEMP_VALLE_N" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_VALLE_N" TO "JMCHAPARRO
+- GRANT FLASHBACK ON "SPE"."TEMP_VALLE_N" TO "JASPER_APE
+- GRANT QUERY REWRITE ON "SPE"."TEMP_VALLE_N" TO "JASPER_APE
+- GRANT UPDATE ON "SPE"."TEMP_VALLE_N" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_VALLE_N" TO "JASPER_APE
+- GRANT ALTER ON "SPE"."TEMP_VALLE_N" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_VALLE_N" TO "DB_APE_DES
+- GRANT SELECT ON "SPE"."TEMP_VALLE_N" TO "CEMATEUS
+- GRANT DEBUG ON "SPE"."TEMP_VALLE_N" TO "JASPER_APE
+- GRANT ON COMMIT REFRESH ON "SPE"."TEMP_VALLE_N" TO "JASPER_APE
+- GRANT INDEX ON "SPE"."TEMP_VALLE_N" TO "JASPER_APE
+- GRANT REFERENCES ON "SPE"."TEMP_VALLE_N" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_VALLE_N" TO "DERINCON
+- GRANT INSERT ON "SPE"."TEMP_VALLE_N" TO "JASPER_APE
+
+## Triggers:
+
+- No aplica
+
+## Indices:
+
+- No aplica
+
+## Tablas relacionadas:
+
+- No aplica
+
+## Consultas de poblamiento de datos:
+
+- No aplica

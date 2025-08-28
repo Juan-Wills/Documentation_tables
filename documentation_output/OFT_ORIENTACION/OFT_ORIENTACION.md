@@ -1,0 +1,129 @@
+# OFT_ORIENTACION
+
+## Resumen del documento:
+
+- **Tabla principal:** SPE.OFT_ORIENTACION
+- **Operaciones:** CREATE TABLE
+- **Columnas:** 7
+- **Triggers:** 2
+- **Indexaciones:** 2
+- **Inserciones:** 1
+- **Tablas relacionadas:** 3
+
+## Columnas tabla principal:
+
+- OOR_ID NUMBER(10,0) CONSTRAINT
+- OFT_ID NUMBER(9,0) CONSTRAINT
+- OOR_DESCRIPCION VARCHAR2(300) CONSTRAINT
+- OOR_FCH_EJECUCION DATE CONSTRAINT
+- OOR_FCH_REGISTRO DATE CONSTRAINT
+- FUN_ID NUMBER(5,0) CONSTRAINT
+- CSPE_ID NUMBER(7,0) CONSTRAINT
+
+## Dominios:
+
+- DATA_64M
+- INDEX_16M
+
+## Accesos:
+
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "JMENDOZA
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "OADUARTE
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "JMCHAPARRO
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "SPE_INFO
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "SPEUSERDG
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "SPE_REG
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "SPE_EXECUTE
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "SPEUSERIN
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "CONSULTAR_TABLAS_SPE
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "CEMATEUS
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "CONSULTA_APE
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "JMTORRES
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "CONSULTAS
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "SPE_OPERACION
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "JBLANCO
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "DB_APE_DES
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "JAGARNICA
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "SPECTL
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "OTOVIO
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "LCLAVIJO
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "CONSULTA
+- GRANT SELECT ON "SPE"."OFT_ORIENTACION" TO "JHIGUERA
+
+## Triggers:
+
+```sql
+CREATE OR REPLACE TRIGGER "SPE"."INSERTAR_OFT_ORIENTACION_TRG"
+AFTER INSERT
+ON OFT_ORIENTACION
+FOR EACH ROW
+BEGIN
+INSERT INTO his_seg_oferta     (
+hgo_id                     ,
+oft_id                     ,
+fso_id                     ,
+hgo_fch_registro           ,
+fun_id                     ,
+hgo_descripcion             )
+VALUES           (
+hgo_id_seq.nextval     ,              -- Secuencia
+:new.oft_id        ,              -- Oft_id
+62           ,              -- Fuente seguimiento oferta: El oferente recibio orientacion individual
+SYSDATE         ,              -- Fecha de registro
+:new.fun_id        ,              -- Fun_id
+SUBSTR(:new.OOR_DESCRIPCION,1,300) );
+```
+
+```sql
+ALTER TRIGGER "SPE"."INSERTAR_OFT_ORIENTACION_TRG" ENABLE;
+```
+
+
+## Indices:
+
+```sql
+CREATE INDEX "SPE"."OTF_OOR_UK" ON "SPE"."OFT_ORIENTACION" ("OFT_ID")
+PCTFREE 10 INITRANS 5 MAXTRANS 255 COMPUTE STATISTICS
+STORAGE(INITIAL 16777216 NEXT 16777216 MINEXTENTS 1 MAXEXTENTS 2147483645
+PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1
+BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+TABLESPACE "INDEX_16M" ;
+```
+
+```sql
+CREATE UNIQUE INDEX "SPE"."OOR_PK" ON "SPE"."OFT_ORIENTACION" ("OOR_ID")
+PCTFREE 10 INITRANS 5 MAXTRANS 255 COMPUTE STATISTICS
+STORAGE(INITIAL 16777216 NEXT 16777216 MINEXTENTS 1 MAXEXTENTS 2147483645
+PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1
+BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+TABLESPACE "INDEX_16M" ;
+```
+
+
+## Tablas relacionadas:
+
+- `SPE"."CENTRO_SPE.CSPE_ID` => `SPE"."OFT_ORIENTACION.CSPE_ID`
+- `SPE"."FUNCIONARIO.FUN_ID` => `SPE"."OFT_ORIENTACION.FUN_ID`
+- `SPE"."OFERTA.OFT_ID` => `SPE"."OFT_ORIENTACION.OFT_ID`
+
+## Consultas de poblamiento de datos:
+
+### Inserciones a tabla: HIS_SEG_OFERTA
+
+```sql
+INSERT INTO his_seg_oferta     (
+hgo_id                     ,
+oft_id                     ,
+fso_id                     ,
+hgo_fch_registro           ,
+fun_id                     ,
+hgo_descripcion             )
+VALUES           (
+hgo_id_seq.nextval     ,              -- Secuencia
+:new.oft_id        ,              -- Oft_id
+62           ,              -- Fuente seguimiento oferta: El oferente recibio orientacion individual
+SYSDATE         ,              -- Fecha de registro
+:new.fun_id        ,              -- Fun_id
+SUBSTR(:new.OOR_DESCRIPCION,1,300) );
+```

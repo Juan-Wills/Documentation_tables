@@ -1,0 +1,54 @@
+# CIFRAS_EMPRESAS
+
+## Resumen del documento:
+
+- **Tabla principal:** SPE.CIFRAS_EMPRESAS
+- **Operaciones:** CREATE TABLE
+- **Columnas:** 9
+- **Triggers:** 0
+- **Indexaciones:** 0
+- **Inserciones:** 0
+- **Tablas relacionadas:** 0
+
+## Columnas tabla principal:
+
+- ANIO NUMBER(4,0) NOT NULL ENABLE
+- MES NUMBER(2,0) NOT NULL ENABLE
+- PAI_ID NUMBER(4,0)
+- DEPARTAMENTO VARCHAR2(80)
+- MUNICIPIO VARCHAR2(80)
+- ID NUMBER(10,0)
+- NIT VARCHAR2(15)
+- EMPRESA VARCHAR2(150)
+- FECHA_INSCRIPCION DATE
+
+## Dominios:
+
+- USERS
+
+## Accesos:
+
+- GRANT SELECT ON "SPE"."CIFRAS_EMPRESAS" TO "CEMATEUS
+- GRANT SELECT ON "SPE"."CIFRAS_EMPRESAS" TO "JMCHAPARRO
+- GRANT SELECT ON "SPE"."CIFRAS_EMPRESAS" TO "OADUARTE
+- GRANT SELECT ON "SPE"."CIFRAS_EMPRESAS" TO "JHIGUERA
+- GRANT SELECT ON "SPE"."CIFRAS_EMPRESAS" TO "DB_APE_DES
+- GRANT SELECT ON "SPE"."CIFRAS_EMPRESAS" TO "CONSULTA_APE
+- GRANT SELECT ON "SPE"."CIFRAS_EMPRESAS" TO "JMTORRES
+- GRANT SELECT ON "SPE"."CIFRAS_EMPRESAS" TO "JAGARNICA
+
+## Triggers:
+
+- No aplica
+
+## Indices:
+
+- No aplica
+
+## Tablas relacionadas:
+
+- No aplica
+
+## Consultas de poblamiento de datos:
+
+- No aplica

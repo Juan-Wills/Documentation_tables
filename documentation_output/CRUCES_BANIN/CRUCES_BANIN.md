@@ -1,0 +1,53 @@
+# CRUCES_BANIN
+
+## Resumen del documento:
+
+- **Tabla principal:** SPE.CRUCES_BANIN
+- **Operaciones:** CREATE TABLE
+- **Columnas:** 2
+- **Triggers:** 0
+- **Indexaciones:** 0
+- **Inserciones:** 0
+- **Tablas relacionadas:** 0
+
+## Columnas tabla principal:
+
+- ID NUMBER(38,0)
+- CEDULAS NUMBER(*,0)
+
+## Dominios:
+
+- USERS
+
+## Accesos:
+
+- GRANT SELECT ON "SPE"."CRUCES_BANIN" TO "JMCHAPARRO
+- GRANT SELECT ON "SPE"."CRUCES_BANIN" TO "DB_APE_DES
+- GRANT SELECT ON "SPE"."CRUCES_BANIN" TO "CEMATEUS
+- GRANT REFERENCES ON "SPE"."CRUCES_BANIN" TO "JASPER_APE
+- GRANT FLASHBACK ON "SPE"."CRUCES_BANIN" TO "JASPER_APE
+- GRANT ON COMMIT REFRESH ON "SPE"."CRUCES_BANIN" TO "JASPER_APE
+- GRANT ALTER ON "SPE"."CRUCES_BANIN" TO "JASPER_APE
+- GRANT UPDATE ON "SPE"."CRUCES_BANIN" TO "JASPER_APE
+- GRANT INDEX ON "SPE"."CRUCES_BANIN" TO "JASPER_APE
+- GRANT DEBUG ON "SPE"."CRUCES_BANIN" TO "JASPER_APE
+- GRANT INSERT ON "SPE"."CRUCES_BANIN" TO "JASPER_APE
+- GRANT QUERY REWRITE ON "SPE"."CRUCES_BANIN" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."CRUCES_BANIN" TO "JASPER_APE
+- GRANT DELETE ON "SPE"."CRUCES_BANIN" TO "JASPER_APE
+
+## Triggers:
+
+- No aplica
+
+## Indices:
+
+- No aplica
+
+## Tablas relacionadas:
+
+- No aplica
+
+## Consultas de poblamiento de datos:
+
+- No aplica

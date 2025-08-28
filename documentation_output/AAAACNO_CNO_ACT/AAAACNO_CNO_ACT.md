@@ -1,0 +1,51 @@
+# AAAACNO_CNO_ACT
+
+## Resumen del documento:
+
+- **Tabla principal:** SPE.AAAACNO_CNO_ACT
+- **Operaciones:** CREATE TABLE
+- **Columnas:** 2
+- **Triggers:** 0
+- **Indexaciones:** 0
+- **Inserciones:** 0
+- **Tablas relacionadas:** 0
+
+## Columnas tabla principal:
+
+- CNO_ID VARCHAR2(6)
+- OCU_ID VARCHAR2(4)
+
+## Dominios:
+
+- USERS
+
+## Accesos:
+
+- GRANT REFERENCES ON "SPE"."AAAACNO_CNO_ACT" TO "JASPER_APE
+- GRANT INDEX ON "SPE"."AAAACNO_CNO_ACT" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."AAAACNO_CNO_ACT" TO "DB_APE_DES
+- GRANT DEBUG ON "SPE"."AAAACNO_CNO_ACT" TO "JASPER_APE
+- GRANT INSERT ON "SPE"."AAAACNO_CNO_ACT" TO "JASPER_APE
+- GRANT FLASHBACK ON "SPE"."AAAACNO_CNO_ACT" TO "JASPER_APE
+- GRANT QUERY REWRITE ON "SPE"."AAAACNO_CNO_ACT" TO "JASPER_APE
+- GRANT ON COMMIT REFRESH ON "SPE"."AAAACNO_CNO_ACT" TO "JASPER_APE
+- GRANT ALTER ON "SPE"."AAAACNO_CNO_ACT" TO "JASPER_APE
+- GRANT UPDATE ON "SPE"."AAAACNO_CNO_ACT" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."AAAACNO_CNO_ACT" TO "JASPER_APE
+- GRANT DELETE ON "SPE"."AAAACNO_CNO_ACT" TO "JASPER_APE
+
+## Triggers:
+
+- No aplica
+
+## Indices:
+
+- No aplica
+
+## Tablas relacionadas:
+
+- No aplica
+
+## Consultas de poblamiento de datos:
+
+- No aplica

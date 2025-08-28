@@ -1,0 +1,500 @@
+CREATE TABLE "SPE"."OFT_ETD_NO_FORMAL"
+( ONF_ID NUMBER(10,0) CONSTRAINT "ONF_ID_NULL" NOT NULL ENABLE,
+OFT_ID NUMBER(9,0) CONSTRAINT "OFT_ONF_NULL" NOT NULL ENABLE,
+ENF_ID NUMBER(7,0) CONSTRAINT "ENF_ONF_NULL" NOT NULL ENABLE,
+ONF_FORMACION_SENA NUMBER(1,0) CONSTRAINT "ONF_FORMACION_SENA_NULL" NOT NULL ENABLE,
+ONF_INSTITUCION VARCHAR2(200) CONSTRAINT "ONF_INSTITUCION_NULL" NOT NULL ENABLE,
+ONF_DURACION NUMBER(4,0) CONSTRAINT "ONF_DURACION_NULL" NOT NULL ENABLE,
+DUR_ID NUMBER(2,0) CONSTRAINT "DUR_ONF_NULL" NOT NULL ENABLE,
+ONF_FCH_FIN DATE,
+ONF_SOPORTE NUMBER(1,0) CONSTRAINT "ONF_SOPORTE_NULL" NOT NULL ENABLE,
+FUN_ID NUMBER(5,0),
+CSPE_ID NUMBER(7,0),
+ONF_FCH_REGISTRO DATE CONSTRAINT "ONF_FCH_REGISTRO_NULL" NOT NULL ENABLE,
+ONF_TERMINO NUMBER(1,0) CONSTRAINT "ONF_TERMINO_NULL" NOT NULL ENABLE,
+ONF_SOPORTE_URL VARCHAR2(100),
+CONSTRAINT "ONF_TERMINO_CHK" CHECK (
+ONF_TERMINO in (0,1)
+) ENABLE,
+CONSTRAINT "ONF_SOPORTE_CHK" CHECK (
+ONF_SOPORTE in (0,1)
+) ENABLE,
+CONSTRAINT "ONF_PK" PRIMARY KEY ("ONF_ID")
+USING INDEX PCTFREE 10 INITRANS 250 MAXTRANS 255 COMPUTE STATISTICS
+STORAGE(INITIAL 16777216 NEXT 16777216 MINEXTENTS 1 MAXEXTENTS 2147483645
+PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1
+BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+TABLESPACE "INDEX_16M"  ENABLE,
+CONSTRAINT "ONF_FORMACION_SENA_CHK" CHECK (
+ONF_FORMACION_SENA in (0,1)
+) ENABLE
+) SEGMENT CREATION IMMEDIATE
+PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255
+NOCOMPRESS LOGGING
+STORAGE(INITIAL 33554432 NEXT 33554432 MINEXTENTS 1 MAXEXTENTS 2147483645
+PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1
+BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+TABLESPACE "DATA_32M"  ENABLE ROW MOVEMENT ;
+CREATE OR REPLACE TRIGGER "SPE"."CRU_CAMBIO_OFT_ETD_NO_FORMAL"
+AFTER INSERT OR UPDATE OR DELETE
+ON spe.OFT_ETD_NO_FORMAL
+REFERENCING OLD AS VIEJO NEW AS NUEVO
+FOR EACH ROW
+BEGIN
+IF DELETING THEN
+INSERT INTO CRU_EVENTO_CAMBIO (CEC_TIPO, CEC_PARAM) VALUES ('OFERTA_CAPACITACION', :VIEJO.OFT_ID);
+ELSIF UPDATING THEN
+INSERT INTO CRU_EVENTO_CAMBIO (CEC_TIPO, CEC_PARAM) VALUES ('OFERTA_CAPACITACION', :VIEJO.OFT_ID);
+ELSIF INSERTING THEN
+INSERT INTO CRU_EVENTO_CAMBIO (CEC_TIPO, CEC_PARAM) VALUES ('OFERTA_CAPACITACION', :NUEVO.OFT_ID);
+END IF;
+END;
+/
+ALTER TRIGGER "SPE"."CRU_CAMBIO_OFT_ETD_NO_FORMAL" ENABLE;
+CREATE OR REPLACE TRIGGER "SPE"."RACTUALIZAR_CTL_OFT_SPT_C1_TRG"
+BEFORE INSERT OR UPDATE OR DELETE OF ONF_SOPORTE
+ON OFT_ETD_NO_FORMAL
+FOR EACH ROW
+DECLARE
+v_oft_id oft_experiencia.oft_id%TYPE;
+BEGIN
+IF INSERTING THEN
+v_oft_id := :new.oft_id;
+ELSIF UPDATING  THEN
+v_oft_id := :new.oft_id;
+ELSIF DELETING  THEN
+v_oft_id := :old.oft_id;
+END IF;
+identificadores7_pkg.contador := identificadores7_pkg.contador + 1;
+identificadores7_pkg.t_oft_ids(identificadores7_pkg.contador) := v_oft_id;
+END Ractualizar_ctl_oft_spt_c1_trg;
+/
+ALTER TRIGGER "SPE"."RACTUALIZAR_CTL_OFT_SPT_C1_TRG" ENABLE;
+CREATE OR REPLACE TRIGGER "SPE"."TGR_CRB_ONF_ID_SEQ"
+before insert on "SPE"."OFT_ETD_NO_FORMAL"
+for each row
+begin
+if inserting then
+if :NEW."ONF_ID" is null then
+select SPE.ONF_ID_SEQ.nextval into :NEW."ONF_ID" from dual;
+end if;
+end if;
+end;
+/
+ALTER TRIGGER "SPE"."TGR_CRB_ONF_ID_SEQ" ENABLE;
+CREATE OR REPLACE TRIGGER "SPE"."RINSERTAR_OFTXPES_SENA_NFM_TRG"
+BEFORE INSERT OR UPDATE OR DELETE
+ON OFT_ETD_NO_FORMAL
+FOR EACH ROW
+BEGIN
+IF INSERTING AND (:new.onf_formacion_sena = 1) THEN
+identificadores10_pkg.contador := identificadores10_pkg.contador + 1;
+identificadores10_pkg.t_oft_ids(identificadores10_pkg.contador) := :new.oft_id;
+identificadores10_pkg.t_onf_terminados(identificadores10_pkg.contador) := :new.onf_termino;
+identificadores10_pkg.t_enf_ids(identificadores10_pkg.contador) := :new.enf_id;
+identificadores10_pkg.t_fun_ids(identificadores10_pkg.contador) := :new.fun_id;
+identificadores10_pkg.t_cspe_ids(identificadores10_pkg.contador) := :new.cspe_id;
+identificadores10_pkg.t_acciones(identificadores10_pkg.contador) := 'I';
+ELSIF UPDATING AND ((:new.onf_formacion_sena = 1) OR (:old.onf_formacion_sena = 1)) THEN
+identificadores10_pkg.contador := identificadores10_pkg.contador + 1;
+identificadores10_pkg.t_oft_ids(identificadores10_pkg.contador) := :new.oft_id;
+identificadores10_pkg.t_onf_terminados(identificadores10_pkg.contador) := :new.onf_termino;
+identificadores10_pkg.t_enf_ids(identificadores10_pkg.contador) := :new.enf_id;
+identificadores10_pkg.t_fun_ids(identificadores10_pkg.contador) := :new.fun_id;
+identificadores10_pkg.t_cspe_ids(identificadores10_pkg.contador) := :new.cspe_id;
+identificadores10_pkg.t_acciones(identificadores10_pkg.contador) := 'I';
+identificadores10_pkg.contador := identificadores10_pkg.contador + 1;
+identificadores10_pkg.t_oft_ids(identificadores10_pkg.contador) := :old.oft_id;
+identificadores10_pkg.t_onf_terminados(identificadores10_pkg.contador) := :old.onf_termino;
+identificadores10_pkg.t_enf_ids(identificadores10_pkg.contador) := :old.enf_id;
+identificadores10_pkg.t_fun_ids(identificadores10_pkg.contador) := :old.fun_id;
+identificadores10_pkg.t_cspe_ids(identificadores10_pkg.contador) := :old.cspe_id;
+identificadores10_pkg.t_acciones(identificadores10_pkg.contador) := 'D';
+ELSIF DELETING AND (:old.onf_formacion_sena = 1) THEN
+identificadores10_pkg.contador := identificadores10_pkg.contador + 1;
+identificadores10_pkg.t_oft_ids(identificadores10_pkg.contador) := :old.oft_id;
+identificadores10_pkg.t_onf_terminados(identificadores10_pkg.contador) := :old.onf_termino;
+identificadores10_pkg.t_enf_ids(identificadores10_pkg.contador) := :old.enf_id;
+identificadores10_pkg.t_fun_ids(identificadores10_pkg.contador) := :old.fun_id;
+identificadores10_pkg.t_cspe_ids(identificadores10_pkg.contador) := :old.cspe_id;
+identificadores10_pkg.t_acciones(identificadores10_pkg.contador) := 'D';
+END IF;
+END Rinsertar_oftxpes_sena_nfm_trg;
+/
+ALTER TRIGGER "SPE"."RINSERTAR_OFTXPES_SENA_NFM_TRG" ENABLE;
+CREATE OR REPLACE TRIGGER "SPE"."SINSERTAR_OFTXPES_SENA_NFM_TRG"
+AFTER INSERT OR UPDATE OR DELETE
+ON OFT_ETD_NO_FORMAL
+DECLARE
+v_oft_id   oft_etd_no_formal.oft_id%TYPE;
+v_onf_termino oft_etd_no_formal.onf_termino%TYPE;
+v_enf_id   oft_etd_no_formal.enf_id%TYPE;
+v_fun_id   oft_etd_no_formal.fun_id%TYPE;
+v_cspe_id  oft_etd_no_formal.cspe_id%TYPE;
+v_accion   VARCHAR2(1);
+bandera   BOOLEAN;
+--variables para unificar dos triggers del smismo tipo--
+totales   NUMBER;
+soportados  NUMBER;
+BEGIN
+FOR c_loop IN 1..identificadores10_pkg.contador LOOP
+v_oft_id   := identificadores10_pkg.t_oft_ids(c_loop);
+v_onf_termino  := identificadores10_pkg.t_onf_terminados(c_loop);
+v_enf_id    := identificadores10_pkg.t_enf_ids(c_loop);
+v_accion   := identificadores10_pkg.t_acciones(c_loop);
+v_fun_id   := identificadores10_pkg.t_fun_ids(c_loop);
+v_cspe_id   := identificadores10_pkg.t_cspe_ids(c_loop);
+IF v_accion = 'I' THEN
+IF (v_onf_termino = 0) AND validar_estudio_cap_fnc(v_enf_id) THEN    -- Estudio No Terminado; CAP
+BEGIN
+INSERT INTO oftxpes     (
+ope_id     ,
+oft_id     ,
+pes_id       ,
+fun_id     ,
+cspe_id     ,
+ope_fch_registro    )
+VALUES       (
+ope_id_seq.nextval ,
+v_oft_id     ,
+'52'        ,                 -- OJO: ajustar codigo de PES a 'Alumno SENA - CAP'
+v_fun_id     ,
+v_cspe_id    ,
+SYSDATE        );
+EXCEPTION WHEN DUP_VAL_ON_INDEX THEN NULL;
+END;
+ELSIF (v_onf_termino = 0) AND NOT validar_estudio_cap_fnc(v_enf_id) THEN  -- Estudio No Terminado; Curso
+BEGIN
+INSERT INTO oftxpes     (
+ope_id     ,
+oft_id     ,
+pes_id       ,
+fun_id     ,
+cspe_id     ,
+ope_fch_registro    )
+VALUES       (
+ope_id_seq.nextval ,
+v_oft_id     ,
+'51'        ,                -- OJO: ajustar codigo de PES a 'Alumno SENA - Curso Corto'
+v_fun_id     ,
+v_cspe_id    ,
+SYSDATE        );
+EXCEPTION WHEN DUP_VAL_ON_INDEX THEN NULL;
+END;
+ELSIF (v_onf_termino = 1) AND validar_estudio_cap_fnc(v_enf_id) THEN   -- Estudio Terminado; CAP
+BEGIN
+INSERT INTO oftxpes     (
+ope_id     ,
+oft_id     ,
+pes_id       ,
+fun_id     ,
+cspe_id     ,
+ope_fch_registro    )
+VALUES       (
+ope_id_seq.nextval ,
+v_oft_id     ,
+'59'        ,                -- OJO: ajustar codigo de PES a 'Egresado SENA - CAP'
+v_fun_id     ,
+v_cspe_id    ,
+SYSDATE        );
+EXCEPTION WHEN DUP_VAL_ON_INDEX THEN NULL;
+END;
+ELSIF (v_onf_termino = 1) AND NOT validar_estudio_cap_fnc(v_enf_id) THEN -- Estudio Terminado; Curso
+BEGIN
+INSERT INTO oftxpes     (
+ope_id     ,
+oft_id     ,
+pes_id       ,
+fun_id     ,
+cspe_id     ,
+ope_fch_registro    )
+VALUES       (
+ope_id_seq.nextval ,
+v_oft_id     ,
+'58'        ,                -- OJO: ajustar codigo de PES a 'Egresado SENA - Curso Corto'
+v_fun_id     ,
+v_cspe_id    ,
+SYSDATE        );
+EXCEPTION WHEN DUP_VAL_ON_INDEX THEN NULL;
+END;
+END IF;
+ELSIF v_accion='D' THEN
+IF (v_onf_termino = 0) AND validar_estudio_cap_fnc(v_enf_id) THEN    -- Estudio No Terminado; CAP
+bandera   := FALSE;
+FOR c_est IN (SELECT enf_id
+FROM oft_etd_no_formal
+WHERE oft_id = v_oft_id
+AND onf_formacion_sena = 1
+AND onf_termino = 0 ) LOOP
+IF validar_estudio_cap_fnc(c_est.enf_id) THEN
+bandera := TRUE;
+END IF;
+END LOOP;
+IF NOT bandera THEN
+BEGIN
+DELETE oftxpes
+WHERE oft_id = v_oft_id
+AND pes_id = '52';                 -- OJO: ajustar codigo de PES a 'Alumno SENA - CAP'
+EXCEPTION WHEN OTHERS THEN NULL;
+END;
+END IF;
+ELSIF (v_onf_termino = 0) AND NOT validar_estudio_cap_fnc(v_enf_id) THEN -- Estudio No Terminado; Curso
+bandera   := FALSE;
+FOR c_est IN (SELECT enf_id
+FROM oft_etd_no_formal
+WHERE oft_id = v_oft_id
+AND onf_formacion_sena = 1
+AND onf_termino = 0 ) LOOP
+IF NOT validar_estudio_cap_fnc(c_est.enf_id) THEN
+bandera := TRUE;
+END IF;
+END LOOP;
+IF NOT bandera THEN
+BEGIN
+DELETE oftxpes
+WHERE oft_id = v_oft_id
+AND pes_id = '51';                 -- OJO: ajustar codigo de PES a 'Alumno SENA - Curso Corto'
+EXCEPTION WHEN OTHERS THEN NULL;
+END;
+END IF;
+ELSIF (v_onf_termino = 1) AND validar_estudio_cap_fnc(v_enf_id) THEN   -- Estudio Terminado; CAP
+bandera   := FALSE;
+FOR c_est IN (SELECT enf_id
+FROM oft_etd_no_formal
+WHERE oft_id = v_oft_id
+AND onf_formacion_sena = 1
+AND onf_termino = 1 ) LOOP
+IF validar_estudio_cap_fnc(c_est.enf_id) THEN
+bandera := TRUE;
+END IF;
+END LOOP;
+IF NOT bandera THEN
+BEGIN
+DELETE oftxpes
+WHERE oft_id = v_oft_id
+AND pes_id = '59';                 -- OJO: ajustar codigo de PES a 'Egresado SENA - CAP'
+EXCEPTION WHEN OTHERS THEN NULL;
+END;
+END IF;
+ELSIF (v_onf_termino = 1) AND NOT validar_estudio_cap_fnc(v_enf_id) THEN -- Estudio Terminado; Curso
+bandera   := FALSE;
+FOR c_est IN (SELECT enf_id
+FROM oft_etd_no_formal
+WHERE oft_id = v_oft_id
+AND onf_formacion_sena = 1
+AND onf_termino = 1 ) LOOP
+IF NOT validar_estudio_cap_fnc(c_est.enf_id) THEN
+bandera := TRUE;
+END IF;
+END LOOP;
+IF NOT bandera THEN
+BEGIN
+DELETE oftxpes
+WHERE oft_id = v_oft_id
+AND pes_id = '58';                 -- OJO: ajustar codigo de PES a 'Egresado SENA - Curso Corto'
+EXCEPTION WHEN OTHERS THEN NULL;
+END;
+END IF;
+END IF;
+END IF;
+END LOOP;
+identificadores10_pkg.contador  := 0;
+-- cuerpo del trigger unificado --
+BEGIN
+FOR c_loop IN 1..identificadores7_pkg.contador LOOP
+totales  := 0;
+soportados := 0;
+v_oft_id := identificadores7_pkg.t_oft_ids(c_loop);
+FOR c_cursor IN (SELECT onf_soporte FROM oft_etd_no_formal WHERE oft_id  = v_oft_id) LOOP
+totales  := totales + 1;
+IF c_cursor.onf_soporte=1 THEN
+soportados := soportados + 1;
+END IF;
+END LOOP;
+FOR c_cursor IN (SELECT ona_soporte FROM oft_etd_no_formal_alt WHERE oft_id = v_oft_id) LOOP
+totales  := totales + 1;
+IF c_cursor.ona_soporte=1 THEN
+soportados := soportados + 1;
+END IF;
+END LOOP;
+IF    totales = soportados THEN
+UPDATE control_oferta SET cof_spt_e_no_formal = 2 WHERE oft_id = v_oft_id;  -- Soporte Estudios Formales: Totalmente
+ELSIF (totales > soportados) AND (soportados > 0) THEN
+UPDATE control_oferta SET cof_spt_e_no_formal = 1 WHERE oft_id = v_oft_id;  -- Soporte Estudios Formales: Parcialmente
+ELSE
+UPDATE control_oferta SET cof_spt_e_no_formal = 0 WHERE oft_id = v_oft_id;  -- Soporte Estudios Formales: Sin soportes
+END IF;
+END LOOP;
+identificadores7_pkg.contador  := 0;
+END;
+END Sinsertar_oftxpes_sena_nfm_trg;
+/
+ALTER TRIGGER "SPE"."SINSERTAR_OFTXPES_SENA_NFM_TRG" ENABLE;
+CREATE OR REPLACE TRIGGER "SPE"."INSERTAR_CZ_OFT_ENF_TRG"
+AFTER INSERT OR UPDATE OR DELETE
+ON OFT_ETD_NO_FORMAL
+FOR EACH ROW
+DECLARE
+v_estado control_oferta.eso_id%TYPE;
+BEGIN
+IF INSERTING THEN
+v_estado := buscar_estado_oft_fnc(:new.oft_id);
+IF v_estado = 21 THEN
+dml_cz_oft_etd_nfor_pkg.insertar(:new.oft_id, :new.enf_id,:new.onf_formacion_sena,
+:new.onf_termino, :new.onf_soporte);
+END IF;
+ELSIF UPDATING THEN
+v_estado := buscar_estado_oft_fnc(:new.oft_id);
+IF v_estado = 21 THEN
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+dml_cz_oft_etd_nfor_pkg.insertar(:new.oft_id, :new.enf_id, :new.onf_formacion_sena,
+:new.onf_termino, :new.onf_soporte);
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+dml_cz_oft_etd_nfor_pkg.borrar(:old.oft_id, :old.enf_id);
+END IF;
+ELSIF DELETING THEN
+v_estado := buscar_estado_oft_fnc(:old.oft_id);
+IF v_estado = 21 THEN
+dml_cz_oft_etd_nfor_pkg.borrar(:old.oft_id, :old.enf_id);
+END IF;
+END IF;
+---------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------
+UPDATE control_oferta
+SET cof_fch_ult_actualiza = SYSDATE,
+cof_fch_ult_contacto = SYSDATE
+WHERE oft_id = :new.oft_id;
+END insertar_cz_oft_enf_trg;
+/
+ALTER TRIGGER "SPE"."INSERTAR_CZ_OFT_ENF_TRG" ENABLE;
+CREATE OR REPLACE TRIGGER "SPE"."INSERTAR_LOG_O_ETD_NO_FML_TRG"
+AFTER INSERT OR UPDATE OR DELETE
+ON OFT_ETD_NO_FORMAL
+FOR EACH ROW
+BEGIN
+IF INSERTING THEN
+INSERT INTO log_oft_etd_no_formal (
+lon_id                 ,
+oft_id                 ,
+enf_id                 ,
+lon_accion             ,
+fun_id                 ,
+lon_fch_accion         ,
+lon_institucion )
+VALUES (
+lon_id_seq.nextval ,
+:new.oft_id ,
+:new.enf_id ,
+2 , -- Accion: insertado
+:new.fun_id ,
+SYSDATE ,
+:new.onf_institucion );
+ELSIF UPDATING THEN
+INSERT INTO log_oft_etd_no_formal (
+lon_id ,
+oft_id ,
+enf_id ,
+lon_accion ,
+fun_id ,
+lon_fch_accion ,
+lon_institucion )
+VALUES (
+lon_id_seq.nextval ,
+:new.oft_id ,
+:new.enf_id ,
+1 , -- Accion: actualizado
+:new.fun_id ,
+SYSDATE ,
+:new.onf_institucion );
+ELSIF DELETING THEN
+INSERT INTO log_oft_etd_no_formal (
+lon_id ,
+oft_id ,
+enf_id ,
+lon_accion ,
+fun_id ,
+lon_fch_accion ,
+lon_institucion )
+VALUES (
+lon_id_seq.nextval ,
+:old.oft_id ,
+:old.enf_id ,
+0 , -- Accion: borrado
+:old.fun_id ,
+SYSDATE ,
+:old.onf_institucion );
+END IF;
+END insertar_log_o_etd_no_fml_trg;
+/
+ALTER TRIGGER "SPE"."INSERTAR_LOG_O_ETD_NO_FML_TRG" ENABLE;
+CREATE UNIQUE INDEX "SPE"."ONF_PK" ON "SPE"."OFT_ETD_NO_FORMAL" ("ONF_ID")
+PCTFREE 10 INITRANS 250 MAXTRANS 255 COMPUTE STATISTICS
+STORAGE(INITIAL 16777216 NEXT 16777216 MINEXTENTS 1 MAXEXTENTS 2147483645
+PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1
+BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+TABLESPACE "INDEX_16M" ;
+CREATE INDEX "SPE"."OFT_ONF_UK" ON "SPE"."OFT_ETD_NO_FORMAL" ("OFT_ID")
+PCTFREE 10 INITRANS 250 MAXTRANS 255 COMPUTE STATISTICS
+STORAGE(INITIAL 16777216 NEXT 16777216 MINEXTENTS 1 MAXEXTENTS 2147483645
+PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1
+BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+TABLESPACE "INDEX_16M" ;
+GRANT FLASHBACK ON "SPE"."OFT_ETD_NO_FORMAL" TO "JASPER_APE";
+GRANT DEBUG ON "SPE"."OFT_ETD_NO_FORMAL" TO "JASPER_APE";
+GRANT QUERY REWRITE ON "SPE"."OFT_ETD_NO_FORMAL" TO "JASPER_APE";
+GRANT ON COMMIT REFRESH ON "SPE"."OFT_ETD_NO_FORMAL" TO "JASPER_APE";
+GRANT REFERENCES ON "SPE"."OFT_ETD_NO_FORMAL" TO "JASPER_APE";
+GRANT UPDATE ON "SPE"."OFT_ETD_NO_FORMAL" TO "JASPER_APE";
+GRANT INSERT ON "SPE"."OFT_ETD_NO_FORMAL" TO "JASPER_APE";
+GRANT INDEX ON "SPE"."OFT_ETD_NO_FORMAL" TO "JASPER_APE";
+GRANT DELETE ON "SPE"."OFT_ETD_NO_FORMAL" TO "JASPER_APE";
+GRANT ALTER ON "SPE"."OFT_ETD_NO_FORMAL" TO "JASPER_APE";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "CEMATEUS";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "JMCHAPARRO";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "DERINCON";
+GRANT FLASHBACK ON "SPE"."OFT_ETD_NO_FORMAL" TO "JFMOGOLLON";
+GRANT DEBUG ON "SPE"."OFT_ETD_NO_FORMAL" TO "JFMOGOLLON";
+GRANT QUERY REWRITE ON "SPE"."OFT_ETD_NO_FORMAL" TO "JFMOGOLLON";
+GRANT ON COMMIT REFRESH ON "SPE"."OFT_ETD_NO_FORMAL" TO "JFMOGOLLON";
+GRANT REFERENCES ON "SPE"."OFT_ETD_NO_FORMAL" TO "JFMOGOLLON";
+GRANT UPDATE ON "SPE"."OFT_ETD_NO_FORMAL" TO "JFMOGOLLON";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "JFMOGOLLON";
+GRANT INSERT ON "SPE"."OFT_ETD_NO_FORMAL" TO "JFMOGOLLON";
+GRANT INDEX ON "SPE"."OFT_ETD_NO_FORMAL" TO "JFMOGOLLON";
+GRANT DELETE ON "SPE"."OFT_ETD_NO_FORMAL" TO "JFMOGOLLON";
+GRANT ALTER ON "SPE"."OFT_ETD_NO_FORMAL" TO "JFMOGOLLON";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "OADUARTE";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "JAGARNICA";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "JHIGUERA";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "CONSULTA_APE";
+GRANT INSERT ON "SPE"."OFT_ETD_NO_FORMAL" TO "RPA_APE";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "RPA_APE";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "JMTORRES";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "JMENDOZA";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "SPEUSERDG";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "OTOVIO";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "JASPER_APE";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "SPEUSERIN";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "LCLAVIJO";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "JBLANCO";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "SPE_EXECUTE";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "CONSULTAR_TABLAS_SPE";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "CONSULTAS";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "SPECTL";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "CONSULTA";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "SPE_OPERACION";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "SPE_REG";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "SPE_INFO";
+GRANT SELECT ON "SPE"."OFT_ETD_NO_FORMAL" TO "DB_APE_DES";
+ALTER TABLE "SPE"."OFT_ETD_NO_FORMAL" ADD CONSTRAINT "CSPE_ONF_FK" FOREIGN KEY ("CSPE_ID")
+REFERENCES "SPE"."CENTRO_SPE" ("CSPE_ID") ENABLE;
+ALTER TABLE "SPE"."OFT_ETD_NO_FORMAL" ADD CONSTRAINT "DUR_ONF_FK" FOREIGN KEY ("DUR_ID")
+REFERENCES "SPE"."DURACION" ("DUR_ID") ENABLE;
+ALTER TABLE "SPE"."OFT_ETD_NO_FORMAL" ADD CONSTRAINT "ENF_ONF_FK" FOREIGN KEY ("ENF_ID")
+REFERENCES "SPE"."ESTUDIO_NO_FORMAL" ("ENF_ID") ENABLE;
+ALTER TABLE "SPE"."OFT_ETD_NO_FORMAL" ADD CONSTRAINT "FUN_ONF_FK" FOREIGN KEY ("FUN_ID")
+REFERENCES "SPE"."FUNCIONARIO" ("FUN_ID") ENABLE;
+ALTER TABLE "SPE"."OFT_ETD_NO_FORMAL" ADD CONSTRAINT "OFT_ONF_FK" FOREIGN KEY ("OFT_ID")
+REFERENCES "SPE"."OFERTA" ("OFT_ID") ENABLE;

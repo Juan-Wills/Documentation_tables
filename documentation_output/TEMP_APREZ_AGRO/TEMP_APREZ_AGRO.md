@@ -1,0 +1,58 @@
+# TEMP_APREZ_AGRO
+
+## Resumen del documento:
+
+- **Tabla principal:** SPE.TEMP_APREZ_AGRO
+- **Operaciones:** CREATE TABLE
+- **Columnas:** 6
+- **Triggers:** 0
+- **Indexaciones:** 0
+- **Inserciones:** 0
+- **Tablas relacionadas:** 0
+
+## Columnas tabla principal:
+
+- FICHA NUMBER(*,0)
+- Denominación Programa VARCHAR
+- Tipo Documento VARCHAR
+- Número Documento NUMBER
+- Nombre Aprendiz VARCHAR
+- Correo Electr
+
+## Dominios:
+
+- USERS
+
+## Accesos:
+
+- GRANT DELETE ON "SPE"."TEMP_APREZ_AGRO" TO "JASPER_APE
+- GRANT UPDATE ON "SPE"."TEMP_APREZ_AGRO" TO "JASPER_APE
+- GRANT INSERT ON "SPE"."TEMP_APREZ_AGRO" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_APREZ_AGRO" TO "JMCHAPARRO
+- GRANT ALTER ON "SPE"."TEMP_APREZ_AGRO" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_APREZ_AGRO" TO "CEMATEUS
+- GRANT QUERY REWRITE ON "SPE"."TEMP_APREZ_AGRO" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_APREZ_AGRO" TO "CONSULTA_APE
+- GRANT INDEX ON "SPE"."TEMP_APREZ_AGRO" TO "JASPER_APE
+- GRANT REFERENCES ON "SPE"."TEMP_APREZ_AGRO" TO "JASPER_APE
+- GRANT ON COMMIT REFRESH ON "SPE"."TEMP_APREZ_AGRO" TO "JASPER_APE
+- GRANT FLASHBACK ON "SPE"."TEMP_APREZ_AGRO" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_APREZ_AGRO" TO "DB_APE_DES
+- GRANT DEBUG ON "SPE"."TEMP_APREZ_AGRO" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_APREZ_AGRO" TO "JASPER_APE
+
+## Triggers:
+
+- No aplica
+
+## Indices:
+
+- No aplica
+
+## Tablas relacionadas:
+
+- No aplica
+
+## Consultas de poblamiento de datos:
+
+- No aplica

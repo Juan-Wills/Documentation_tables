@@ -1,0 +1,54 @@
+# ARREGLO_1
+
+## Resumen del documento:
+
+- **Tabla principal:** SPE.ARREGLO_1
+- **Operaciones:** CREATE TABLE
+- **Columnas:** 2
+- **Triggers:** 0
+- **Indexaciones:** 0
+- **Inserciones:** 0
+- **Tablas relacionadas:** 0
+
+## Columnas tabla principal:
+
+- DEM_ID NUMBER
+- ESD_ID NUMBER
+
+## Dominios:
+
+- USERS
+
+## Accesos:
+
+- GRANT SELECT ON "SPE"."ARREGLO_1" TO "DB_APE_DES
+- GRANT ALTER ON "SPE"."ARREGLO_1" TO "JASPER_APE
+- GRANT DEBUG ON "SPE"."ARREGLO_1" TO "JASPER_APE
+- GRANT QUERY REWRITE ON "SPE"."ARREGLO_1" TO "JASPER_APE
+- GRANT REFERENCES ON "SPE"."ARREGLO_1" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."ARREGLO_1" TO "JMCHAPARRO
+- GRANT SELECT ON "SPE"."ARREGLO_1" TO "CEMATEUS
+- GRANT UPDATE ON "SPE"."ARREGLO_1" TO "JASPER_APE
+- GRANT INSERT ON "SPE"."ARREGLO_1" TO "JASPER_APE
+- GRANT INDEX ON "SPE"."ARREGLO_1" TO "JASPER_APE
+- GRANT FLASHBACK ON "SPE"."ARREGLO_1" TO "JASPER_APE
+- GRANT DELETE ON "SPE"."ARREGLO_1" TO "JASPER_APE
+- GRANT ON COMMIT REFRESH ON "SPE"."ARREGLO_1" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."ARREGLO_1" TO "CONSULTA_APE
+- GRANT SELECT ON "SPE"."ARREGLO_1" TO "JASPER_APE
+
+## Triggers:
+
+- No aplica
+
+## Indices:
+
+- No aplica
+
+## Tablas relacionadas:
+
+- No aplica
+
+## Consultas de poblamiento de datos:
+
+- No aplica

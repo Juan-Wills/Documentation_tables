@@ -1,0 +1,166 @@
+CREATE TABLE "SPE"."WS_OFERTA_ESTUDIOS"
+( IDMENSAJE NUMBER NOT NULL ENABLE,
+TIPO_DOCUMENTO VARCHAR2(2),
+NUMERO_DOCUMENTO VARCHAR2(20),
+CODIGO_PROGRAMA NUMBER(11,0),
+TIPO_FORMACION NUMBER(1,0),
+CODIGO_CENTRO_FORMACION NUMBER,
+FECHA_EXPEDICION DATE,
+OCUPACIONES VARCHAR2(100),
+PROCESADO NUMBER(2,0) DEFAULT 0 NOT NULL ENABLE,
+FECHA_REGISTRO DATE DEFAULT SYSDATE NOT NULL ENABLE,
+FECHA_MODIFICACION DATE,
+CONSTRAINT "WS_OFERTA_ESTUDIOS_PK1" PRIMARY KEY ("IDMENSAJE")
+USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS
+STORAGE(INITIAL 65536 NEXT 4194304 MINEXTENTS 1 MAXEXTENTS 2147483645
+PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1
+BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+TABLESPACE "INDEX_4M"  ENABLE
+) SEGMENT CREATION IMMEDIATE
+PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255
+NOCOMPRESS LOGGING
+STORAGE(INITIAL 65536 NEXT 4194304 MINEXTENTS 1 MAXEXTENTS 2147483645
+PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1
+BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+TABLESPACE "DATA_4M"  ENABLE ROW MOVEMENT ;
+CREATE OR REPLACE TRIGGER "SPE"."INSERTAR_WS_OFERTA_ESTUDIOS"
+AFTER INSERT ON WS_OFERTA_ESTUDIOS
+FOR EACH ROW
+DECLARE
+v_oft_id                    oferta.oft_id%type;
+v_etf_id                    estudio_formal.etf_id%type;
+v_etf_fin                   estudio_formal.etf_fin%type;
+v_graduado                  number := 1;
+v_oef_soporte               number := 1;
+v_err_num                   number;
+v_err_msg                   varchar2(200);
+v_nro_prefocup              number;
+/*Para uso tokenizer*/
+sepr                        varchar2(1);
+sbuf                        clob;
+sres                        clob;
+pos                         number;
+istart                      number;
+strIndice                   varchar2(30);
+BEGIN
+begin
+--Se busca el oferente
+select  o.oft_id into v_oft_id
+from    oferta o, tipo_doc_ident t
+where   t.tdi_id = o.tdi_id
+and o.oft_identificacion = :new.numero_documento
+and t.tdi_abreviatura = :new.tipo_documento;
+--Se busca el estudio_formal
+begin
+select    ef.etf_id, ef.etf_fin
+into      v_etf_id, v_etf_fin
+from      ws_programas_formacion w, estudio_formal ef
+where     substr(ef.ins_id, length(ef.ins_id)-3,4) = :new.codigo_centro_formacion
+and ef.tit_id = w.titulo_id_spe
+and w.codigo_programa = :new.codigo_programa;
+insert into OFT_ETD_FORMAL (
+OEF_ID,
+OEF_ULT_GRADO,
+OEF_GRADUADO,
+OEF_FCH_FIN,
+OFT_ID,
+ETF_ID,
+OEF_SOPORTE,
+OEF_FCH_REGISTRO)
+values (
+oef_id_seq.nextval,
+v_etf_fin,
+v_graduado,
+:new.fecha_expedicion,
+v_oft_id,
+v_etf_id,
+v_oef_soporte,
+sysdate
+);
+select    count(9)
+into      v_nro_prefocup
+from      oft_preferencia_ocup
+where     oft_id = v_oft_id;
+sepr := ',';
+sbuf := sepr || :new.ocupaciones;
+istart := 1;
+tokenizer (istart,sepr,sbuf,sres,pos);
+strIndice := sres;
+if length(strIndice) != 0 then
+v_nro_prefocup := v_nro_prefocup + 1;
+insert into OFT_PREFERENCIA_OCUP(
+OPO_ID,
+OFT_ID,
+OPO_PRIORIDAD,
+OPO_FCH_REGISTRO,
+IND_ID)
+values (
+opo_id_seq.nextval,
+v_oft_id,
+v_nro_prefocup,
+sysdate,
+strIndice
+);
+else
+while v_nro_prefocup < 10 and pos <> 0 loop
+istart := pos;
+tokenizer (istart ,sepr,sbuf,sres,pos );
+strIndice := sres;
+v_nro_prefocup :=  v_nro_prefocup + 1;
+insert into OFT_PREFERENCIA_OCUP(
+OPO_ID,
+OFT_ID,
+OPO_PRIORIDAD,
+OPO_FCH_REGISTRO,
+IND_ID)
+values (
+opo_id_seq.nextval,
+v_oft_id,
+v_nro_prefocup,
+sysdate,
+strIndice
+);
+end loop;
+end if;
+exception
+WHEN NO_DATA_FOUND THEN
+v_err_num := SQLCODE;
+v_err_msg := 'Codigo de Programa no existente en SPE';
+insert into WS_LOG (IDMENSAJE, TIPO_MENSAJE, ERR_NUM, ERROR_MSG) values (:new.idmensaje, 'ws_oferta_estudios', v_err_num, v_err_msg);
+WHEN DUP_VAL_ON_INDEX THEN
+v_err_num := SQLCODE;
+v_err_msg := SUBSTR(SQLERRM, 1, 200);
+insert into WS_LOG (IDMENSAJE, TIPO_MENSAJE, ERR_NUM, ERROR_MSG) values (:new.idmensaje, 'ws_oferta_estudios', v_err_num, v_err_msg);
+WHEN OTHERS THEN
+v_err_num := SQLCODE;
+v_err_msg := SUBSTR(SQLERRM, 1, 200);
+insert into WS_LOG (IDMENSAJE, TIPO_MENSAJE, ERR_NUM, ERROR_MSG) values (:new.idmensaje, 'ws_oferta_estudios', v_err_num, v_err_msg);
+end;
+exception
+when NO_DATA_FOUND then
+v_err_num := SQLCODE;
+v_err_msg := 'Oferente no existe';
+insert into WS_LOG (IDMENSAJE, TIPO_MENSAJE, ERR_NUM, ERROR_MSG) values (:new.idmensaje, 'ws_oferta_estudios', v_err_num, v_err_msg);
+end;
+END;
+/
+ALTER TRIGGER "SPE"."INSERTAR_WS_OFERTA_ESTUDIOS" ENABLE;
+CREATE UNIQUE INDEX "SPE"."WS_OFERTA_ESTUDIOS_PK1" ON "SPE"."WS_OFERTA_ESTUDIOS" ("IDMENSAJE")
+PCTFREE 10 INITRANS 2 MAXTRANS 255 COMPUTE STATISTICS
+STORAGE(INITIAL 65536 NEXT 4194304 MINEXTENTS 1 MAXEXTENTS 2147483645
+PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1
+BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+TABLESPACE "INDEX_4M" ;
+GRANT SELECT ON "SPE"."WS_OFERTA_ESTUDIOS" TO "DB_APE_DES";
+GRANT SELECT ON "SPE"."WS_OFERTA_ESTUDIOS" TO "CEMATEUS";
+GRANT SELECT ON "SPE"."WS_OFERTA_ESTUDIOS" TO "JMCHAPARRO";
+GRANT SELECT ON "SPE"."WS_OFERTA_ESTUDIOS" TO "OADUARTE";
+GRANT SELECT ON "SPE"."WS_OFERTA_ESTUDIOS" TO "CONSULTA_APE";
+GRANT SELECT ON "SPE"."WS_OFERTA_ESTUDIOS" TO "JMENDOZA";
+GRANT SELECT ON "SPE"."WS_OFERTA_ESTUDIOS" TO "SPEUSERDG";
+GRANT SELECT ON "SPE"."WS_OFERTA_ESTUDIOS" TO "OTOVIO";
+GRANT SELECT ON "SPE"."WS_OFERTA_ESTUDIOS" TO "JASPER_APE";
+GRANT SELECT ON "SPE"."WS_OFERTA_ESTUDIOS" TO "SPEUSERIN";
+GRANT SELECT ON "SPE"."WS_OFERTA_ESTUDIOS" TO "LCLAVIJO";
+GRANT SELECT ON "SPE"."WS_OFERTA_ESTUDIOS" TO "JBLANCO";
+GRANT SELECT ON "SPE"."WS_OFERTA_ESTUDIOS" TO "SPE_EXECUTE";

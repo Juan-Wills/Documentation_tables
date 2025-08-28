@@ -1,0 +1,533 @@
+# EMPRESA
+
+## Resumen del documento:
+
+- **Tabla principal:** SPE.EMPRESA
+- **Operaciones:** CREATE TABLE
+- **Columnas:** 43
+- **Triggers:** 18
+- **Indexaciones:** 4
+- **Inserciones:** 10
+- **Tablas relacionadas:** 11
+
+## Columnas tabla principal:
+
+- EMP_ID NUMBER(8,0) CONSTRAINT
+- TDI_ID NUMBER(1,0) CONSTRAINT
+- EMP_IDENTIFICACION NUMBER(15,0) CONSTRAINT
+- EMP_RAZON_SOCIAL VARCHAR2(150) CONSTRAINT
+- TEM_ID NUMBER(2,0) CONSTRAINT
+- CIIU_ID VARCHAR2(4) CONSTRAINT
+- EMP_NATURALEZA NUMBER(1,0) CONSTRAINT
+- EMP_NUM_TRABAJADORES NUMBER(5,0) CONSTRAINT
+- PAI_ID NUMBER(3,0) CONSTRAINT
+- DPT_ID NUMBER(7,0)
+- MPO_ID NUMBER(9,0)
+- ZON_ID NUMBER(12,0)
+- BAR_ID NUMBER(6,0)
+- EMP_DIRECCION VARCHAR2(100) CONSTRAINT
+- EMP_TEL VARCHAR2(20) CONSTRAINT
+- EMP_EXT_TEL NUMBER(6,0)
+- EMP_TEL_ALT VARCHAR2(20)
+- EMP_EXT_TEL_ALT NUMBER(6,0)
+- EMP_FAX VARCHAR2(20)
+- EMP_EXT_FAX NUMBER(6,0)
+- EMP_SITIO_WEB VARCHAR2(100)
+- EMP_SEDE NUMBER(1,0) CONSTRAINT
+- EMP_REP_LEGAL VARCHAR2(100) CONSTRAINT
+- EMP_CORREO_REP_LEGAL VARCHAR2(100)
+- EMP_RECURSOS_HUMANOS VARCHAR2(100) CONSTRAINT
+- EMP_CORREO_RECURSOS VARCHAR2(100)
+- EMP_TEL_RECURSOS VARCHAR2(20) CONSTRAINT
+- EMP_EXT_TEL_RH NUMBER(6,0)
+- EMP_TEL_RECURSOS_ALT VARCHAR2(20)
+- EMP_EXT_TEL_RH_ALT NUMBER(6,0)
+- EMP_MED_INSCRIPCION NUMBER(1,0) CONSTRAINT
+- EMP_CLAVE NUMBER(10,0) CONSTRAINT
+- EMP_PREGUNTA VARCHAR2(40) CONSTRAINT
+- EMP_RESPUESTA VARCHAR2(40) CONSTRAINT
+- FUN_ID NUMBER(5,0)
+- CSPE_ID NUMBER(7,0)
+- REG_ID NUMBER(2,0) CONSTRAINT
+- EMP_TEL_CEL NUMBER(10,0)
+- EMP_IND_TEL NUMBER(5,0)
+- EMP_IND_TEL_ALT NUMBER(5,0)
+- EMP_IND_TEL_RECURSOS NUMBER(5,0)
+- EMP_IND_TEL_RECURSOS_ALT NUMBER(5,0)
+- EMP_POSTU_RESTRINGIDAS NUMBER(1,0)
+
+## Dominios:
+
+- DATA_32M
+- INDEX_8M
+
+## Accesos:
+
+- GRANT SELECT ON "SPE"."EMPRESA" TO "LCLAVIJO
+- GRANT INDEX ON "SPE"."EMPRESA" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."EMPRESA" TO "DB_APE_DES
+- GRANT SELECT ON "SPE"."EMPRESA" TO "CONSULTA
+- GRANT SELECT ON "SPE"."EMPRESA" TO "SPEUSERIN
+- GRANT DEBUG ON "SPE"."EMPRESA" TO "JASPER_APE
+- GRANT ALTER ON "SPE"."EMPRESA" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."EMPRESA" TO "SPE_EXECUTE
+- GRANT SELECT ON "SPE"."EMPRESA" TO "CONSULTAR_TABLAS_SPE
+- GRANT SELECT ON "SPE"."EMPRESA" TO "SPE_REG
+- GRANT REFERENCES ON "SPE"."EMPRESA" TO "JASPER_APE
+- GRANT UPDATE ON "SPE"."EMPRESA" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."EMPRESA" TO "JHIGUERA
+- GRANT FLASHBACK ON "SPE"."EMPRESA" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."EMPRESA" TO "JBLANCO
+- GRANT SELECT ON "SPE"."EMPRESA" TO "SPE_INFO
+- GRANT SELECT ON "SPE"."EMPRESA" TO "PCOCAMPO
+- GRANT SELECT ON "SPE"."EMPRESA" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."EMPRESA" TO "JAGARNICA
+- GRANT QUERY REWRITE ON "SPE"."EMPRESA" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."EMPRESA" TO "CONSULTAS
+- GRANT SELECT ON "SPE"."EMPRESA" TO "JMENDOZA
+- GRANT SELECT ON "SPE"."EMPRESA" TO "OTOVIO
+- GRANT SELECT ON "SPE"."EMPRESA" TO "SPECTL
+- GRANT SELECT ON "SPE"."EMPRESA" TO "JMCHAPARRO
+- GRANT SELECT ON "SPE"."EMPRESA" TO "CONSULTA_APE
+- GRANT DELETE ON "SPE"."EMPRESA" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."EMPRESA" TO "OADUARTE
+- GRANT SELECT ON "SPE"."EMPRESA" TO "SPE_OPERACION
+- GRANT INSERT ON "SPE"."EMPRESA" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."EMPRESA" TO "RPA_APE
+- GRANT SELECT ON "SPE"."EMPRESA" TO "SPEUSERDG
+- GRANT SELECT ON "SPE"."EMPRESA" TO "CEMATEUS
+- GRANT SELECT ON "SPE"."EMPRESA" TO "CMS_APE
+- GRANT SELECT ON "SPE"."EMPRESA" TO "JMTORRES
+- GRANT ON COMMIT REFRESH ON "SPE"."EMPRESA" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."EMPRESA" TO "LPABA
+
+## Triggers:
+
+```sql
+CREATE OR REPLACE TRIGGER "SPE"."DWH_AI_EMPR_FUN"
+AFTER INSERT ON spe.EMPRESA
+FOR EACH ROW
+DECLARE
+DWH_EMPR_FUN_ DWH_EMPR_FUN%ROWTYPE;
+```
+
+```sql
+ALTER TRIGGER "SPE"."DWH_AI_EMPR_FUN" ENABLE;
+```
+
+```sql
+CREATE OR REPLACE TRIGGER "SPE"."INSERTAR_HIS_NUM_TRA_EMP_TRG"
+AFTER INSERT OR UPDATE OF EMP_NUM_TRABAJADORES
+ON EMPRESA
+FOR EACH ROW
+WHEN ((old.EMP_NUM_TRABAJADORES IS NULL OR old.EMP_NUM_TRABAJADORES != new.EMP_NUM_TRABAJADORES)
+AND new.EMP_NUM_TRABAJADORES IS NOT NULL) BEGIN
+INSERT INTO his_num_trab_emp (
+hnte_id ,
+emp_id ,
+hnte_fch_registro ,
+fun_id ,
+hnte_num_trabajadores )
+VALUES (
+hnte_id_seq.nextval ,
+:new.emp_id ,
+SYSDATE ,
+:new.fun_id ,
+:new.emp_num_trabajadores );
+```
+
+```sql
+ALTER TRIGGER "SPE"."INSERTAR_HIS_NUM_TRA_EMP_TRG" ENABLE;
+```
+
+```sql
+CREATE OR REPLACE TRIGGER "SPE"."INSERTAR_HIS_ZONA_EMP_TRG"
+AFTER INSERT OR UPDATE OF ZON_ID
+ON EMPRESA
+FOR EACH ROW
+WHEN ((old.ZON_ID IS NULL OR old.ZON_ID != new.ZON_ID) AND new.ZON_ID IS NOT NULL) BEGIN
+INSERT INTO his_zona_emp (
+hze_id ,
+emp_id ,
+hze_fch_registro ,
+fun_id ,
+zon_id )
+VALUES (
+hze_id_seq.nextval ,
+:new.emp_id ,
+SYSDATE ,
+:new.fun_id ,
+:new.zon_id );
+```
+
+```sql
+ALTER TRIGGER "SPE"."INSERTAR_HIS_ZONA_EMP_TRG" ENABLE;
+```
+
+```sql
+CREATE OR REPLACE TRIGGER "SPE"."DWH_AI_EMPR_MUN"
+AFTER INSERT ON SPE.EMPRESA
+FOR EACH ROW
+DECLARE
+DWH_EMPR_MUN_ DWH_EMPR_MUN%ROWTYPE;
+```
+
+```sql
+ALTER TRIGGER "SPE"."DWH_AI_EMPR_MUN" ENABLE;
+```
+
+```sql
+CREATE OR REPLACE TRIGGER "SPE"."INSERTAR_CTL_EMP_TRG"
+AFTER INSERT
+ON EMPRESA
+FOR EACH ROW
+BEGIN
+INSERT INTO control_empresa (
+emp_id ,
+cem_fch_inscripcion ,
+ese_id ,
+cem_tot_demandas ,
+cem_tot_dem_act ,
+cem_tot_vacantes ,
+cem_tot_vac_act ,
+cem_tot_col_spe ,
+cem_tot_col_emp ,
+cem_fch_ult_demanda ,
+cem_fch_ult_estado ,
+cem_fch_ult_contacto ,
+cem_tot_vac_can_emp ,
+cem_acu_suspension )
+VALUES (
+:new.emp_id ,
+SYSDATE ,       -- Fecha de inscripcion
+11 , -- Estado: Interesado
+0 ,
+0 ,
+0 ,
+0 ,
+0 ,
+0 ,
+NULL ,
+SYSDATE ,
+SYSDATE ,
+0 ,
+0 );
+```
+
+```sql
+ALTER TRIGGER "SPE"."INSERTAR_CTL_EMP_TRG" ENABLE;
+```
+
+```sql
+CREATE OR REPLACE TRIGGER "SPE"."INSERTAR_HIS_BARRIO_EMP_TRG"
+AFTER INSERT OR UPDATE OF BAR_ID
+ON EMPRESA
+FOR EACH ROW
+WHEN ((old.BAR_ID IS NULL OR old.BAR_ID != new.BAR_ID) AND new.BAR_ID IS NOT NULL) BEGIN
+INSERT INTO his_barrio_emp (
+hbe_id ,
+emp_id ,
+hbe_fch_registro ,
+fun_id ,
+bar_id )
+VALUES (
+hbe_id_seq.nextval ,
+:new.emp_id ,
+SYSDATE ,
+:new.fun_id ,
+:new.bar_id );
+```
+
+```sql
+ALTER TRIGGER "SPE"."INSERTAR_HIS_BARRIO_EMP_TRG" ENABLE;
+```
+
+```sql
+CREATE OR REPLACE TRIGGER "SPE"."INSERTAR_HIS_CIIU_EMP_TRG"
+AFTER INSERT OR UPDATE OF CIIU_ID
+ON EMPRESA
+FOR EACH ROW
+WHEN ((old.CIIU_ID IS NULL OR old.CIIU_ID != new.CIIU_ID) AND new.CIIU_ID IS NOT NULL) BEGIN
+INSERT INTO his_ciiu_emp (
+hce_id ,
+emp_id ,
+hce_fch_registro ,
+fun_id ,
+ciiu_id )
+VALUES (
+hce_id_seq.nextval ,
+:new.emp_id ,
+SYSDATE ,
+:new.fun_id ,
+:new.ciiu_id );
+```
+
+```sql
+ALTER TRIGGER "SPE"."INSERTAR_HIS_CIIU_EMP_TRG" ENABLE;
+```
+
+```sql
+CREATE OR REPLACE TRIGGER "SPE"."INSERTAR_HIS_MUNICIPIO_EMP_TRG"
+AFTER INSERT OR UPDATE OF MPO_ID
+ON EMPRESA
+FOR EACH ROW
+WHEN ((old.MPO_ID IS NULL OR old.MPO_ID != new.MPO_ID) AND new.MPO_ID IS NOT NULL) BEGIN
+INSERT INTO his_municipio_emp (
+hme_id ,
+emp_id ,
+hme_fch_registro ,
+fun_id ,
+mpo_id )
+VALUES (
+hme_id_seq.nextval ,
+:new.emp_id ,
+SYSDATE ,
+:new.fun_id ,
+:new.mpo_id );
+```
+
+```sql
+ALTER TRIGGER "SPE"."INSERTAR_HIS_MUNICIPIO_EMP_TRG" ENABLE;
+```
+
+```sql
+CREATE OR REPLACE TRIGGER "SPE"."INSERTAR_HIS_NAT_EMP_TRG"
+AFTER INSERT OR UPDATE OF EMP_NATURALEZA
+ON EMPRESA
+FOR EACH ROW
+WHEN ((old.EMP_NATURALEZA IS NULL OR old.EMP_NATURALEZA != new.EMP_NATURALEZA) AND new.EMP_NATURALEZA IS NOT NULL) BEGIN
+INSERT into his_nat_emp (
+hne_id ,
+emp_id ,
+hne_fch_registro ,
+fun_id ,
+hne_naturaleza )
+VALUES (
+hne_id_seq.nextval ,
+:new.emp_id ,
+SYSDATE ,
+:new.fun_id ,
+:new.emp_naturaleza );
+```
+
+```sql
+ALTER TRIGGER "SPE"."INSERTAR_HIS_NAT_EMP_TRG" ENABLE;
+```
+
+
+## Indices:
+
+```sql
+CREATE INDEX "SPE"."REG_EMP_UK" ON "SPE"."EMPRESA" ("REG_ID")
+PCTFREE 10 INITRANS 250 MAXTRANS 255 COMPUTE STATISTICS
+STORAGE(INITIAL 8388608 NEXT 8388608 MINEXTENTS 1 MAXEXTENTS 2147483645
+PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1
+BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+TABLESPACE "INDEX_8M" ;
+```
+
+```sql
+CREATE UNIQUE INDEX "SPE"."EMP_PK" ON "SPE"."EMPRESA" ("EMP_ID")
+PCTFREE 10 INITRANS 250 MAXTRANS 255 COMPUTE STATISTICS
+STORAGE(INITIAL 8388608 NEXT 8388608 MINEXTENTS 1 MAXEXTENTS 2147483645
+PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1
+BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+TABLESPACE "INDEX_8M" ;
+```
+
+```sql
+CREATE UNIQUE INDEX "SPE"."EMP_IDENTIFICACION_UK" ON "SPE"."EMPRESA" ("EMP_IDENTIFICACION")
+PCTFREE 10 INITRANS 250 MAXTRANS 255 COMPUTE STATISTICS
+STORAGE(INITIAL 8388608 NEXT 8388608 MINEXTENTS 1 MAXEXTENTS 2147483645
+PCTINCREASE 0 FREELISTS 1 FREELIST GROUPS 1
+BUFFER_POOL DEFAULT FLASH_CACHE DEFAULT CELL_FLASH_CACHE DEFAULT)
+TABLESPACE "INDEX_8M" ;
+```
+
+```sql
+CREATE INDEX "SPE"."EMP_RAZSOC_TEXT_IDX" ON "SPE"."EMPRESA" ("EMP_RAZON_SOCIAL")
+INDEXTYPE IS "CTXSYS"."CONTEXT" ;
+```
+
+
+## Tablas relacionadas:
+
+- `SPE"."BARRIO.BAR_ID` => `SPE"."EMPRESA.BAR_ID`
+- `SPE"."CIIU.CIIU_ID` => `SPE"."EMPRESA.CIIU_ID`
+- `SPE"."CENTRO_SPE.CSPE_ID` => `SPE"."EMPRESA.CSPE_ID`
+- `SPE"."DEPARTAMENTO.DPT_ID` => `SPE"."EMPRESA.DPT_ID`
+- `SPE"."FUNCIONARIO.FUN_ID` => `SPE"."EMPRESA.FUN_ID`
+- `SPE"."MUNICIPIO.MPO_ID` => `SPE"."EMPRESA.MPO_ID`
+- `SPE"."PAIS.PAI_ID` => `SPE"."EMPRESA.PAI_ID`
+- `SPE"."REGIONAL.REG_ID` => `SPE"."EMPRESA.REG_ID`
+- `SPE"."TIPO_DOC_IDENT.TDI_ID` => `SPE"."EMPRESA.TDI_ID`
+- `SPE"."TIPO_EMPRESA.TEM_ID` => `SPE"."EMPRESA.TEM_ID`
+- `SPE"."ZONA.ZON_ID` => `SPE"."EMPRESA.ZON_ID`
+
+## Consultas de poblamiento de datos:
+
+### Inserciones a tabla: DWH_EMPR_FUN
+
+```sql
+INSERT INTO DWH_EMPR_FUN VALUES DWH_EMPR_FUN_;
+```
+
+### Inserciones a tabla: HIS_NUM_TRAB_EMP
+
+```sql
+INSERT INTO his_num_trab_emp (
+hnte_id ,
+emp_id ,
+hnte_fch_registro ,
+fun_id ,
+hnte_num_trabajadores )
+VALUES (
+hnte_id_seq.nextval ,
+:new.emp_id ,
+SYSDATE ,
+:new.fun_id ,
+:new.emp_num_trabajadores );
+```
+
+### Inserciones a tabla: HIS_ZONA_EMP
+
+```sql
+INSERT INTO his_zona_emp (
+hze_id ,
+emp_id ,
+hze_fch_registro ,
+fun_id ,
+zon_id )
+VALUES (
+hze_id_seq.nextval ,
+:new.emp_id ,
+SYSDATE ,
+:new.fun_id ,
+:new.zon_id );
+```
+
+### Inserciones a tabla: DWH_EMPR_MUN
+
+```sql
+INSERT INTO DWH_EMPR_MUN VALUES DWH_EMPR_MUN_;
+```
+
+### Inserciones a tabla: CONTROL_EMPRESA
+
+```sql
+INSERT INTO control_empresa (
+emp_id ,
+cem_fch_inscripcion ,
+ese_id ,
+cem_tot_demandas ,
+cem_tot_dem_act ,
+cem_tot_vacantes ,
+cem_tot_vac_act ,
+cem_tot_col_spe ,
+cem_tot_col_emp ,
+cem_fch_ult_demanda ,
+cem_fch_ult_estado ,
+cem_fch_ult_contacto ,
+cem_tot_vac_can_emp ,
+cem_acu_suspension )
+VALUES (
+:new.emp_id ,
+SYSDATE ,       -- Fecha de inscripcion
+11 , -- Estado: Interesado
+0 ,
+0 ,
+0 ,
+0 ,
+0 ,
+0 ,
+NULL ,
+SYSDATE ,
+SYSDATE ,
+0 ,
+0 );
+```
+
+### Inserciones a tabla: HIS_SEG_EMPRESA
+
+```sql
+INSERT INTO his_seg_empresa (
+hge_id ,
+emp_id ,
+fse_id ,
+hge_fch_registro ,
+fun_id )
+VALUES (
+hge_id_seq.nextval ,
+:new.emp_id ,
+1 ,
+SYSDATE ,
+:new.fun_id );
+```
+
+### Inserciones a tabla: HIS_BARRIO_EMP
+
+```sql
+INSERT INTO his_barrio_emp (
+hbe_id ,
+emp_id ,
+hbe_fch_registro ,
+fun_id ,
+bar_id )
+VALUES (
+hbe_id_seq.nextval ,
+:new.emp_id ,
+SYSDATE ,
+:new.fun_id ,
+:new.bar_id );
+```
+
+### Inserciones a tabla: HIS_CIIU_EMP
+
+```sql
+INSERT INTO his_ciiu_emp (
+hce_id ,
+emp_id ,
+hce_fch_registro ,
+fun_id ,
+ciiu_id )
+VALUES (
+hce_id_seq.nextval ,
+:new.emp_id ,
+SYSDATE ,
+:new.fun_id ,
+:new.ciiu_id );
+```
+
+### Inserciones a tabla: HIS_MUNICIPIO_EMP
+
+```sql
+INSERT INTO his_municipio_emp (
+hme_id ,
+emp_id ,
+hme_fch_registro ,
+fun_id ,
+mpo_id )
+VALUES (
+hme_id_seq.nextval ,
+:new.emp_id ,
+SYSDATE ,
+:new.fun_id ,
+:new.mpo_id );
+```
+
+### Inserciones a tabla: HIS_NAT_EMP
+
+```sql
+INSERT into his_nat_emp (
+hne_id ,
+emp_id ,
+hne_fch_registro ,
+fun_id ,
+hne_naturaleza )
+VALUES (
+hne_id_seq.nextval ,
+:new.emp_id ,
+SYSDATE ,
+:new.fun_id ,
+:new.emp_naturaleza );
+```

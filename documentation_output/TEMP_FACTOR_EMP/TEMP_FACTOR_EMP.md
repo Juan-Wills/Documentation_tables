@@ -1,0 +1,63 @@
+# TEMP_FACTOR_EMP
+
+## Resumen del documento:
+
+- **Tabla principal:** SPE.TEMP_FACTOR_EMP
+- **Operaciones:** CREATE TABLE
+- **Columnas:** 10
+- **Triggers:** 0
+- **Indexaciones:** 0
+- **Inserciones:** 0
+- **Tablas relacionadas:** 0
+
+## Columnas tabla principal:
+
+- FICHA NUMBER(*,0)
+- Denominación Programa VARCHAR
+- NIS NUMBER(*,0)
+- Número Registro NUMBER
+- Tipo Documento VARCHAR
+- Número Documento NUMBER
+- Nombre Aprendiz VARCHAR
+- Lugar de Residencia VARCHAR
+- Correo Electr
+- AÑO NUMBER(*,0)
+
+## Dominios:
+
+- USERS
+
+## Accesos:
+
+- GRANT ON COMMIT REFRESH ON "SPE"."TEMP_FACTOR_EMP" TO "JASPER_APE
+- GRANT DELETE ON "SPE"."TEMP_FACTOR_EMP" TO "JASPER_APE
+- GRANT FLASHBACK ON "SPE"."TEMP_FACTOR_EMP" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_FACTOR_EMP" TO "CONSULTA_APE
+- GRANT REFERENCES ON "SPE"."TEMP_FACTOR_EMP" TO "JASPER_APE
+- GRANT UPDATE ON "SPE"."TEMP_FACTOR_EMP" TO "JASPER_APE
+- GRANT ALTER ON "SPE"."TEMP_FACTOR_EMP" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_FACTOR_EMP" TO "DB_APE_DES
+- GRANT SELECT ON "SPE"."TEMP_FACTOR_EMP" TO "JMCHAPARRO
+- GRANT INSERT ON "SPE"."TEMP_FACTOR_EMP" TO "JASPER_APE
+- GRANT QUERY REWRITE ON "SPE"."TEMP_FACTOR_EMP" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_FACTOR_EMP" TO "CEMATEUS
+- GRANT SELECT ON "SPE"."TEMP_FACTOR_EMP" TO "JASPER_APE
+- GRANT SELECT ON "SPE"."TEMP_FACTOR_EMP" TO "DERINCON
+- GRANT DEBUG ON "SPE"."TEMP_FACTOR_EMP" TO "JASPER_APE
+- GRANT INDEX ON "SPE"."TEMP_FACTOR_EMP" TO "JASPER_APE
+
+## Triggers:
+
+- No aplica
+
+## Indices:
+
+- No aplica
+
+## Tablas relacionadas:
+
+- No aplica
+
+## Consultas de poblamiento de datos:
+
+- No aplica

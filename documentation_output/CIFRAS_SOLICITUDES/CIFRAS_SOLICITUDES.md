@@ -1,0 +1,52 @@
+# CIFRAS_SOLICITUDES
+
+## Resumen del documento:
+
+- **Tabla principal:** SPE.CIFRAS_SOLICITUDES
+- **Operaciones:** CREATE TABLE
+- **Columnas:** 7
+- **Triggers:** 0
+- **Indexaciones:** 0
+- **Inserciones:** 0
+- **Tablas relacionadas:** 0
+
+## Columnas tabla principal:
+
+- ANIO NUMBER(4,0) NOT NULL ENABLE
+- MES NUMBER(2,0) NOT NULL ENABLE
+- PAI_ID NUMBER(4,0)
+- DEPARTAMENTO VARCHAR2(80)
+- MUNICIPIO VARCHAR2(80)
+- SOLICITUD NUMBER(10,0)
+- VACANTES NUMBER(5,0)
+
+## Dominios:
+
+- USERS
+
+## Accesos:
+
+- GRANT SELECT ON "SPE"."CIFRAS_SOLICITUDES" TO "JMTORRES
+- GRANT SELECT ON "SPE"."CIFRAS_SOLICITUDES" TO "OADUARTE
+- GRANT SELECT ON "SPE"."CIFRAS_SOLICITUDES" TO "JHIGUERA
+- GRANT SELECT ON "SPE"."CIFRAS_SOLICITUDES" TO "DB_APE_DES
+- GRANT SELECT ON "SPE"."CIFRAS_SOLICITUDES" TO "CEMATEUS
+- GRANT SELECT ON "SPE"."CIFRAS_SOLICITUDES" TO "JMCHAPARRO
+- GRANT SELECT ON "SPE"."CIFRAS_SOLICITUDES" TO "CONSULTA_APE
+- GRANT SELECT ON "SPE"."CIFRAS_SOLICITUDES" TO "JAGARNICA
+
+## Triggers:
+
+- No aplica
+
+## Indices:
+
+- No aplica
+
+## Tablas relacionadas:
+
+- No aplica
+
+## Consultas de poblamiento de datos:
+
+- No aplica
