@@ -14,12 +14,55 @@ import re
 from pathlib import Path
 
 class ExcelToWordProcessor:
-    def __init__(self, excel_file_path, output_directory):
+    def __init__(self, excel_file_path, output_directory, create_file):
         self.excel_file_path = excel_file_path
         self.output_directory = Path(output_directory)
-        self.output_directory.mkdir(exist_ok=True)
-        
+        self.create_file = create_file
+        self.sheet_names = []
+        self.excel_name = ""
     
+    def extract_package_name(self, sheet_data):
+        """Extract package name from SQL content"""
+        content = '\n'.join(sheet_data)
+        
+        # Look for CREATE OR REPLACE PACKAGE pattern
+        package_match = re.search(r'CREATE\s+(?:OR\s+REPLACE\s+)?PACKAGE\s+(?:BODY\s+)?(?:\w+\.)?(\w+)', content, re.IGNORECASE)
+        
+        if package_match:
+            package_name = package_match.group(1)
+            # Remove common suffixes like _pkg, _package, etc. if desired
+            # For now, keep the full name as extracted
+            return package_name
+        
+        # Fallback: look for package declaration without CREATE
+        package_match = re.search(r'PACKAGE\s+(?:BODY\s+)?(?:\w+\.)?(\w+)', content, re.IGNORECASE)
+        if package_match:
+            return package_match.group(1)
+        
+        # If no package found, return None to use original sheet name
+        return None
+
+    def extract_trigger_name(self, sheet_data):
+        """Extract trigger name from SQL content"""
+        content = '\n'.join(sheet_data)
+        
+        # Look for CREATE OR REPLACE TRIGGER pattern with more flexibility
+        # Handle quoted schemas and trigger names
+        trigger_patterns = [
+            r'CREATE\s+(?:OR\s+REPLACE\s+)?TRIGGER\s+(?:"?\w+"?\.)?(?:"?)(\w+)(?:"?)',
+            r'TRIGGER\s+(?:"?\w+"?\.)?(?:"?)(\w+)(?:"?)\s+(?:BEFORE|AFTER|INSTEAD)',
+        ]
+        
+        for pattern in trigger_patterns:
+            trigger_match = re.search(pattern, content, re.IGNORECASE)
+            if trigger_match:
+                trigger_name = trigger_match.group(1)
+                # Remove quotes if present and clean up
+                trigger_name = trigger_name.strip('"').strip()
+                return trigger_name
+        
+        # If no trigger found, return None to use original sheet name
+        return None
 
     def analyze_sql_content(self, content):
         """Analyze SQL content to extract different components"""
@@ -179,7 +222,137 @@ class ExcelToWordProcessor:
         analysis['related_tables'] = relationships
         return analysis
 
+
+    def process_excel_workbook(self):
+        """Process the entire Excel workbook"""
+        try:
+            workbook = openpyxl.load_workbook(self.excel_file_path, data_only=True)
+
+            self.sheet_names = workbook.sheetnames
+
+            processed_sheets = 0
+            
+            for sheet_name in self.sheet_names:
+                print(f"Processing sheet: {sheet_name}")
+                
+                sheet = workbook[sheet_name]
+                sheet_data = self.extract_sheet_data(sheet)
+                if sheet_data:
+                    self.create_documents(sheet_name, sheet_data)
+                else:
+                    input(f"Data for sheet {sheet_name} couldn't be loaded")
+                processed_sheets += 1
+
+        except Exception as e:
+            print(f"Error processing Excel file: {e}")
+            return False
+        
+        print(f"\nProcessing complete! Created {processed_sheets} files.")
+        return True
+
+
+    def extract_sheet_data(self, sheet):
+        content = []
+        for row in sheet.iter_rows(values_only=True):
+            # 'row' is a tuple of cell values for the current row
+            row_content = []
+            error_str = ["#NAME?", "#NUM!"]
+            for item in row:
+                if item is not None:
+                    # Convert to string first, then check for errors
+                    cell_text = str(item).strip()
+                    if cell_text and not any(error in cell_text for error in error_str):
+                        row_content.append(cell_text)
+            
+            # Join all cells in the row
+            if row_content:
+                content.append(' '.join(row_content))
+        
+        return content
+
+
+    def has_triggers(self, documentation_dir="test_documents"):
+        """
+        Scans a directory for text files containing the keyword "TRIGGER".
+        """
+        trigger_files = []
+        amount_triggers = []
+        
+        # Check if the documentation directory exists to prevent errors
+        if not os.path.isdir(documentation_dir):
+            print(f"Directory not found: {documentation_dir}")
+            return {}
+
+        # Use os.walk for robust and efficient directory traversal
+        for root, dirs, files in os.walk(documentation_dir):
+            for file in files: 
+                # Check for .txt
+                if file.endswith(".txt"):
+                    file_path = os.path.join(root, file)
+                    print(f"Processing document: {file}")
+                    try:
+                        # Open the file and check for the keyword efficiently
+                        with open(file_path, 'r', encoding='utf-8') as f:
+                            query = f.read().upper()
+                            if "TRIGGER" in query:
+                                if amount := re.findall(r'(?:CREATE\s+(?:OR\s+REPLACE\s+)?TRIGGER|ALTER\s+TRIGGER)\s+[^;]*?(?:\s+END\s*;|\s*;|\s*$)', query, re.IGNORECASE | re.DOTALL):
+                                    amount_triggers.append(len(amount))
+                                elif amount := re.findall(r'CREATE\s+(?:OR\s+REPLACE\s+)?TRIGGER\s+["\w\.]+\s+[^;]*?(?:END\s*;|\s*;|\s*$)', query, re.IGNORECASE | re.DOTALL):
+                                    amount_triggers.append(len(amount))
+
+                                trigger_files.append(file)
+
+                    except Exception as e:
+                        print(f"Error reading file {file_path}: {e}")
+
+        print(f"Total files with triggers {len(trigger_files)}")
+        return dict(zip(trigger_files, amount_triggers))
     
+
+    def create_documents(self, sheet_name, sheet_data):
+        """
+        Create documents given a format and name
+        """
+        # Ensure output directory exists
+        self.output_directory.mkdir(parents=True, exist_ok=True)
+        
+        # Extract package name from SQL content
+        package_name = self.extract_package_name(sheet_data)
+        
+        # Extract trigger name from SQL content
+        trigger_name = self.extract_trigger_name(sheet_data)
+        
+        # Use trigger name first, then package name, otherwise use sheet name
+        if trigger_name:
+            file_name = trigger_name
+        elif package_name:
+            file_name = package_name
+        else:
+            file_name = sheet_name
+        
+        if "txt" in self.create_file:
+            # Save plain text document
+            txt_file = self.output_directory / f"{file_name}.txt"
+            with open(txt_file, 'w', encoding='utf-8') as f:
+                f.write('\n'.join(sheet_data))
+        
+        # Create Word document
+        if any(word in self.create_file for word in ["docx", "doc"]):
+            doc = self.create_word_document(sheet_name, sheet_data)
+
+            # Save the document
+            doc_file = self.output_directory / f"{file_name}.docx"
+            doc.save(str(doc_file))
+            
+        # Create Markdown document
+        if "md" in self.create_file:
+            markdown_content = self.create_markdown_document(sheet_name, sheet_data)
+        
+            # Save the Markdown document
+            md_file = self.output_directory / f"{file_name}.md"
+            with open(md_file, 'w', encoding='utf-8') as f:
+                f.write(markdown_content)    
+
     def create_word_document(self, sheet_name, sheet_data):
         """Create a Word document for a sheet"""
         doc = Document()
@@ -260,6 +433,7 @@ class ExcelToWordProcessor:
             doc.add_paragraph("No aplica")
         
         return doc
+
 
     def create_markdown_document(self, sheet_name, sheet_data):
         """Create a Markdown document for a sheet"""
@@ -369,71 +543,6 @@ class ExcelToWordProcessor:
         
         return "\n".join(markdown_content)
 
-    def extract_sheet_data(self, sheet):
-        content = []
-        for row in sheet.iter_rows(values_only=True):
-            # 'row' is a tuple of cell values for the current row
-            row_content = []
-            for item in row:
-                if item is not None and "#NAME?" not in str(item):
-                    # Clean up the cell content
-                    cell_text = str(item).strip()
-                    if cell_text:  # Only add non-empty cells
-                        row_content.append(cell_text)
-            
-            # Join all cells in the row
-            if row_content:
-                content.append(' '.join(row_content))
-        
-        return content
-
-    def process_excel_workbook(self):
-        """Process the entire Excel workbook"""
-        try:
-            workbook = openpyxl.load_workbook(self.excel_file_path, data_only=True)
-            processed_sheets = 0
-
-            sheet_names = workbook.sheetnames
-            
-            for sheet_name in sheet_names:
-                print(f"Processing sheet: {sheet_name}")
-                
-                sheet = workbook[sheet_name]
-                sheet_data = self.extract_sheet_data(sheet)
-                
-                # Create directory for the sheet
-                sheet_dir = self.output_directory / sheet_name.strip()
-                sheet_dir.mkdir(exist_ok=True)
-                
-                # Save plain text document
-                txt_file = sheet_dir / f"{sheet_name}.txt"
-                with open(txt_file, 'w', encoding='utf-8') as f:
-                    f.write('\n'.join(sheet_data))
-                
-                # Create Word document
-                doc = self.create_word_document(sheet_name, sheet_data)
-                
-                # Save the document
-                doc_file = sheet_dir / f"{sheet_name}.docx"
-                doc.save(str(doc_file))
-                
-                # Create Markdown document
-                markdown_content = self.create_markdown_document(sheet_name, sheet_data)
-                
-                # Save the Markdown document
-                md_file = sheet_dir / f"{sheet_name}.md"
-                with open(md_file, 'w', encoding='utf-8') as f:
-                    f.write(markdown_content)
-                
-                print(f"Created: {doc_file} and {md_file}")
-                processed_sheets += 1
-            
-            print(f"\nProcessing complete! Created {processed_sheets} directories with documents.")
-            return True
-            
-        except Exception as e:
-            print(f"Error processing Excel file: {e}")
-            return False
         
     def process_a_few_sheets(self, sheets, dir= None):
         try:
@@ -456,7 +565,7 @@ class ExcelToWordProcessor:
                 sheet_dir.mkdir(exist_ok=True)
                 
                 # Save plain text document
-                txt_file = sheet_dir / f"{sheet_name}.txt"
+                txt_file = f"{sheet_name}.txt"
                 with open(txt_file, 'w', encoding='utf-8') as f:
                     f.write('\n'.join(sheet_data))
                 
@@ -484,60 +593,4 @@ class ExcelToWordProcessor:
         except Exception as e:
             print(f"Error processing Excel file: {e}")
             return False
-    def has_triggers(self, documentation_dir="test_documents"):
-        """
-        Scans a directory for text files containing the keyword "TRIGGER".
-        """
-        trigger_files = []
-        amount_triggers = []
         
-        # Check if the documentation directory exists to prevent errors
-        if not os.path.isdir(documentation_dir):
-            print(f"Directory not found: {documentation_dir}")
-            return {}
-
-        # Use os.walk for robust and efficient directory traversal
-        for root, dirs, files in os.walk(documentation_dir):
-            for file in files: 
-                # Check for .txt
-                if file.endswith(".txt"):
-                    file_path = os.path.join(root, file)
-                    print(f"Processing document: {file}")
-                    try:
-                        # Open the file and check for the keyword efficiently
-                        with open(file_path, 'r', encoding='utf-8') as f:
-                            query = f.read().upper()
-                            if "TRIGGER" in query:
-                                if amount := re.findall(r'(?:CREATE\s+(?:OR\s+REPLACE\s+)?TRIGGER|ALTER\s+TRIGGER)\s+[^;]*?(?:\s+END\s*;|\s*;|\s*$)', query, re.IGNORECASE | re.DOTALL):
-                                    amount_triggers.append(len(amount))
-                                elif amount := re.findall(r'CREATE\s+(?:OR\s+REPLACE\s+)?TRIGGER\s+["\w\.]+\s+[^;]*?(?:END\s*;|\s*;|\s*$)', query, re.IGNORECASE | re.DOTALL):
-                                    amount_triggers.append(len(amount))
-
-                                trigger_files.append(file)
-
-                    except Exception as e:
-                        print(f"Error reading file {file_path}: {e}")
-
-        print(f"Total files with triggers {len(trigger_files)}")
-        return dict(zip(trigger_files, amount_triggers))
-
-def main():
-    """Main function to run the processor"""
-    excel_file = "Tablas BD.xlsx"
-    output_dir = "documentation_output"
-    
-    if not os.path.exists(excel_file):
-        print(f"Error: Excel file '{excel_file}' not found!")
-        return
-
-    processor = ExcelToWordProcessor(excel_file, output_dir)
-    # success = processor.process_a_few_sheets(["DEMANDA", "OFERTA "])
-    success = processor.process_excel_workbook()
-    
-    if success:
-        print(f"\nAll documents have been saved to the '{output_dir}' directory.")
-    else:
-        print("\nProcessing failed. Please check the error messages above.")
-
-if __name__ == "__main__":
-    main()
